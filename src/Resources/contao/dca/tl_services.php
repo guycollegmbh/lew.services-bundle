@@ -47,12 +47,6 @@ $GLOBALS['TL_DCA']['tl_services'] = [
             'format' => '%s',
         ],
         'operations' => [
-           'edit' => array(
-				'label' => &$GLOBALS['TL_LANG']['tl_services']['edit'],
-				'href' => 'table=tl_service',
-				'icon' => version_compare(\Contao\CoreBundle\ContaoCoreBundle::getVersion(), '5.0', '<') ? 'edit.svg' : 'children.svg',
-				'attributes' => 'class="contextmenu"',
-			),
 			'editheader' => array(
 				'label' => &$GLOBALS['TL_LANG']['tl_services']['editheader'],
 				'href' => 'act=edit',
