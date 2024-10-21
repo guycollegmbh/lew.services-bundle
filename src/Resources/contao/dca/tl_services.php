@@ -3,10 +3,19 @@
  * Copyright GUYCOLLE GMBH
  */
 
-use Contao\Config;
-use Contao\BackendUser;
-use Contao\DC_Table;
-use Contao\System;
+ use Contao\Backend;
+ use Contao\BackendUser;
+ use Contao\Config;
+ use Contao\CoreBundle\Security\ContaoCorePermissions;
+ use Contao\Database;
+ use Contao\DataContainer;
+ use Contao\Date;
+ use Contao\DC_Table;
+ use Contao\Input;
+ use Contao\LayoutModel;
+ use Contao\PageModel;
+ use Contao\StringUtil;
+ use Contao\System;
 
 /**
  * Services DCA
@@ -25,49 +34,35 @@ $GLOBALS['TL_DCA']['tl_services'] = array(
 			)
 		),
 	),
-	'list' => array(
-		'sorting' => array(
-			'mode' => 2,
-			'fields' => array('title'),
-			'panelLayout' => 'filter;sort,search,limit'
+	'list' => array
+	(
+		'sorting' => array
+		(
+			'mode'                    => 2
+			'fields'                  => array('title DESC'),
+			'headerFields'            => array('title', 'jumpTo', 'tstamp', 'protected'),
+			'panelLayout'             => 'filter;sort,search,limit',
+			'defaultSearchField'      => 'title',
 		),
-		'global_operations' => array(
-			'all' => array(
-				'label' => &$GLOBALS['TL_LANG']['MSC']['all'],
-				'href' => 'act=select',
-				'class' => 'header_edit_all',
-				'attributes' => 'onclick="Backend.getScrollOffset()" accesskey="e"',
-			)
-		),
-		'operations' => array(
-			'edit' => array(
-				'label' => &$GLOBALS['TL_LANG']['tl_services']['edit'],
-				'href' => 'table=tl_content',
-				'icon' => version_compare(\Contao\CoreBundle\ContaoCoreBundle::getVersion(), '5.0', '<') ? 'edit.svg' : 'children.svg',
-				'attributes' => 'class="contextmenu"',
+		'operations' => array
+		(
+			'edit',
+			'children',
+			'copy',
+			'cut',
+			'delete',
+			'toggle' => array
+			(
+				'href'                => 'act=toggle&amp;field=published',
+				'icon'                => 'visible.svg',
+				'showInHeader'        => true
 			),
-			'editheader' => array(
-				'label' => &$GLOBALS['TL_LANG']['tl_services']['editheader'],
-				'href' => 'act=edit',
-				'icon' => version_compare(\Contao\CoreBundle\ContaoCoreBundle::getVersion(), '5.0', '<') ? 'header.svg' : 'edit.svg',
-				'attributes' => 'class="edit-header"',
+			'feature' => array
+			(
+				'href'                => 'act=toggle&amp;field=featured',
+				'icon'                => 'featured.svg',
 			),
-			'copy' => array(
-				'label' => &$GLOBALS['TL_LANG']['tl_services']['copy'],
-				'href' => 'act=paste&amp;mode=copy',
-				'icon' => 'copy.gif',
-			),
-			'cut' => array(
-				'label' => &$GLOBALS['TL_LANG']['tl_services']['cut'],
-				'href' => 'act=paste&amp;mode=cut',
-				'icon' => 'cut.gif',
-			),
-			'delete' => array(
-				'label' => &$GLOBALS['TL_LANG']['tl_services']['delete'],
-				'href' => 'act=delete',
-				'icon' => 'delete.gif',
-				'attributes' => 'onclick="if(!confirm(\'' . ($GLOBALS['TL_LANG']['MSC']['deleteConfirm'] ?? '') . '\'))return false;Backend.getScrollOffset()"',
-			),	
+			'show'
 		)
 	),
 	'palettes' => array(
