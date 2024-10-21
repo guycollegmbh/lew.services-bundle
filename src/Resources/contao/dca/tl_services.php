@@ -49,7 +49,7 @@ $GLOBALS['TL_DCA']['tl_services'] = [
         'operations' => [
            'edit' => array(
 				'label' => &$GLOBALS['TL_LANG']['tl_services']['edit'],
-				'href' => 'table=tl_content',
+				'href' => 'table=tl_service',
 				'icon' => version_compare(\Contao\CoreBundle\ContaoCoreBundle::getVersion(), '5.0', '<') ? 'edit.svg' : 'children.svg',
 				'attributes' => 'class="contextmenu"',
 			),
