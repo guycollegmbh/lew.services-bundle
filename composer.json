@@ -1,6 +1,6 @@
 {
-    "name": "Services Bundle",
-    "description": "Services Bundle",
+    "name": "guycollegmbh/services-bundle",
+    "description": "Beschreibung",
     "license": "LGPL-3.0-or-later",
     "type": "contao-bundle",
     "authors": [
