@@ -22,73 +22,89 @@
  *
  * @author GUYCOLLE GMBH / Patrick Grob
  */
-$GLOBALS['TL_DCA']['tl_services'] = array(
 
-	'config' => array(
-		'dataContainer' => DC_Table::class,
-		'switchToEdit' => true,
-		'enableVersioning' => true,
-		'sql' => array(
-			'keys' => array(
-				'id' => 'primary',
-			)
-		),
-	),
-	'list' => array
-	(
-		'sorting' => array
-		(
-			'mode'                    => 2,
-			'fields'                  => array('title DESC'),
-			'headerFields'            => array('title', 'jumpTo', 'tstamp', 'protected'),
-			'panelLayout'             => 'filter;sort,search,limit',
-			'defaultSearchField'      => 'title',
-		),
-		'operations' => array
-		(
-			'edit',
-			'children',
-			'copy',
-			'cut',
-			'delete',
-			'toggle' => array
-			(
-				'href'                => 'act=toggle&amp;field=published',
-				'icon'                => 'visible.svg',
-				'showInHeader'        => true
-			),
-			'feature' => array
-			(
-				'href'                => 'act=toggle&amp;field=featured',
-				'icon'                => 'featured.svg',
-			),
-			'show'
-		)
-	),
-	'palettes' => array(
-		'default' => '{title_legend},title',
-	),
-	'fields' => array(
-		'id' => array(
-			'sql' => "int(10) unsigned NOT NULL auto_increment",
-		),
-		'tstamp' => array(
-			'sql' => "int(10) unsigned NOT NULL default '0'",
-		),
-		'sorting' => array(
-			'sql' => "int(10) unsigned NOT NULL default '0'",
-		),
-		'title' => array(
-			'label' => &$GLOBALS['TL_LANG']['tl_services']['title'],
-			'exclude' => true,
-			'search' => true,
-			'flag' => 1,
-			'inputType' => 'text',
-			'eval' => array(
-				'maxlength' => 255,
-				'tl_class' => 'w50',
-			),
-			'sql' => "varchar(255) NOT NULL default ''",
-		),
-	),
-);
+
+ 
+$GLOBALS['TL_DCA']['tl_vendor'] = [
+    'config' => [
+        'dataContainer' => DC_Table::class,
+        'ctable' => ['tl_parts'],
+        'enableVersioning' => true,
+        'switchToEdit' => true,
+        'sql' => [
+            'keys' => [
+                'id' => 'primary',
+                'tstamp' => 'index',
+            ],
+        ],
+    ],
+	'list' => [
+        'sorting' => [
+            'mode' => DataContainer::MODE_SORTED,
+            'fields' => ['name'],
+            'flag' => DataContainer::SORT_INITIAL_LETTER_ASC,
+            'panelLayout' => 'search,limit'
+        ],
+        'label' => [
+            'fields' => ['name'],
+            'format' => '%s',
+        ],
+        'operations' => [
+            'edit' => [
+                'href' => 'table=tl_parts',
+                'icon' => 'edit.svg',
+            ],
+            'editheader' => [
+                'href' => 'act=edit',
+                'icon' => 'header.svg',
+            ],
+            'delete' => [
+                'href' => 'act=delete',
+                'icon' => 'delete.svg',
+            ],
+            'show' => [
+                'href' => 'act=show',
+                'icon' => 'show.svg'
+            ],
+        ],
+    ],
+	'fields' => [
+        'id' => [
+            'sql' => ['type' => 'integer', 'unsigned' => true, 'autoincrement' => true],
+        ],
+        'tstamp' => [
+            'sql' => ['type' => 'integer', 'unsigned' => true, 'default' => 0]
+        ],
+        'name' => [
+            'search' => true,
+            'inputType' => 'text',
+            'eval' => ['tl_class' => 'w50', 'maxlength' => 255, 'mandatory' => true],
+            'sql' => ['type' => 'string', 'length' => 255, 'default' => '']
+        ],
+        'street' => [
+            'inputType' => 'text',
+            'eval' => ['tl_class' => 'w50', 'maxlength' => 255, 'mandatory' => true],
+            'sql' => ['type' => 'string', 'length' => 255, 'default' => '']
+        ],
+        'postal' => [
+            'inputType' => 'text',
+            'eval' => ['tl_class' => 'clr w50', 'maxlength' => 255, 'mandatory' => true],
+            'sql' => ['type' => 'string', 'length' => 255, 'default' => '']
+        ],
+        'city' => [
+            'inputType' => 'text',
+            'eval' => ['tl_class' => 'w50', 'maxlength' => 255, 'mandatory' => true],
+            'sql' => ['type' => 'string', 'length' => 255, 'default' => '']
+        ],
+        'country' => [
+            'inputType' => 'select',
+            'options_callback' => static function(): array {
+                return \Contao\System::getContainer()->get('contao.intl.countries')->getCountries();
+            },
+            'eval' => ['tl_class' => 'w50', 'mandatory' => true, 'includeBlankOption' => true],
+            'sql' => ['type' => 'string', 'length' => 2, 'default' => '']
+        ],
+    ],
+];
+
+
