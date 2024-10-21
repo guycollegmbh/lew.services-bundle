@@ -83,7 +83,7 @@ $GLOBALS['TL_DCA']['tl_services'] = [
         ],
     ],
 	'palettes' => [
-        'default' => '{vendor_legend},name;{address_legend},street,postal,city,country'
+        'default' => '{title_legend},title'
     ],
 ];
 
