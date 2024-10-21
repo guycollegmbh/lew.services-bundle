@@ -1,9 +1,6 @@
 <?php
 /*
- * Copyright MADE/YOUR/DAY OG <mail@madeyourday.net>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
+ * Copyright GUYCOLLE GMBH
  */
 
 use Contao\Config;
@@ -20,7 +17,6 @@ $GLOBALS['TL_DCA']['tl_services'] = array(
 
 	'config' => array(
 		'dataContainer' => DC_Table::class,
-		'ctable' => array('tl_content'),
 		'switchToEdit' => true,
 		'enableVersioning' => true,
 		'sql' => array(
@@ -32,10 +28,9 @@ $GLOBALS['TL_DCA']['tl_services'] = array(
 
 	'list' => array(
 		'sorting' => array(
-			'mode' => 4,
-			'fields' => array('sorting'),
-			'headerFields' => array('name'),
-			'panelLayout' => 'limit',
+			'mode' => 1,
+			'fields' => array('title'),
+			'panelLayout' => 'filter;search,limit',
 		),
 		'global_operations' => array(
 			'all' => array(
@@ -78,8 +73,7 @@ $GLOBALS['TL_DCA']['tl_services'] = array(
 		)
 	),
 	'palettes' => array(
-
-		'default' => '{title_legend},title,type',
+		'default' => '{title_legend},title',
 	),
 	'fields' => array(
 		'id' => array(
