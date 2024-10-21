@@ -105,6 +105,9 @@ $GLOBALS['TL_DCA']['tl_vendor'] = [
             'sql' => ['type' => 'string', 'length' => 2, 'default' => '']
         ],
     ],
+	'palettes' => [
+        'default' => '{vendor_legend},name;{address_legend},street,postal,city,country'
+    ],
 ];
 
 
