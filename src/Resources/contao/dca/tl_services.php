@@ -102,18 +102,6 @@ $GLOBALS['TL_DCA']['tl_services'] = array
 			'flag'      	  => 1,
 			'eval'            => array('unique'=>true,'tl_class'=>'w50 clr'),
 			'sql'             => "varchar(255) NOT NULL default ''",
-		),
-		'salary_request'  => array
-		(
-			'label'     	  => $GLOBALS['TL_LANG']['tl_bllcase']['salary_request'],
-			'filter'          => false,
-			'exclude'   	  => true,
-			'search'          => false,
-			'sorting'         => false,
-			'inputType'       => 'select',
-			'options_callback'=> array('tl_bllcase_functions','getSalary_request'),
-			'eval'            => array('mandatory'=>true,'tl_class'=>'w50'),
-			'sql'             => "int(10) unsigned NOT NULL default '0'"
 		)
 	)
 );
