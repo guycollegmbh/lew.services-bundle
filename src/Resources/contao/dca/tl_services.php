@@ -12,9 +12,9 @@ use Contao\DC_Table;
 use Contao\System;
 
 /**
- * RockSolid Slide DCA
+ * Services DCA
  *
- * @author Martin Auswöger <martin@madeyourday.net>
+ * @author GUYCOLLE GMBH / Patrick Grob
  */
 $GLOBALS['TL_DCA']['tl_services'] = array(
 
@@ -26,7 +26,6 @@ $GLOBALS['TL_DCA']['tl_services'] = array(
 		'sql' => array(
 			'keys' => array(
 				'id' => 'primary',
-				'pid' => 'index',
 			)
 		),
 	),
@@ -52,7 +51,6 @@ $GLOBALS['TL_DCA']['tl_services'] = array(
 				'href' => 'table=tl_content',
 				'icon' => version_compare(\Contao\CoreBundle\ContaoCoreBundle::getVersion(), '5.0', '<') ? 'edit.svg' : 'children.svg',
 				'attributes' => 'class="contextmenu"',
-				'button_callback' => array('MadeYourDay\\RockSolidSlider\\Slider', 'editSlideIcon'),
 			),
 			'editheader' => array(
 				'label' => &$GLOBALS['TL_LANG']['tl_services']['editheader'],
@@ -79,12 +77,10 @@ $GLOBALS['TL_DCA']['tl_services'] = array(
 			
 		)
 	),
-
 	'palettes' => array(
 
 		'default' => '{title_legend},title,type',
 	),
-
 	'fields' => array(
 		'id' => array(
 			'sql' => "int(10) unsigned NOT NULL auto_increment",
@@ -108,5 +104,4 @@ $GLOBALS['TL_DCA']['tl_services'] = array(
 			'sql' => "varchar(255) NOT NULL default ''",
 		),
 	),
-
 );
