@@ -95,12 +95,10 @@ $GLOBALS['TL_DCA']['tl_services'] = array
 		(
 			'label'     	  => $GLOBALS['TL_LANG']['tl_services']['title'],
 			'filter'          => false,
-			'exclude'         => true,
 			'search'          => true,
 			'sorting'         => true,
 			'inputType' 	  => 'text',
-			'flag'      	  => 1,
-			'eval'            => array('unique'=>true,'tl_class'=>'w50 clr'),
+			'eval'            => array('tl_class'=>'w50 clr'),
 			'sql'             => "varchar(255) NOT NULL default ''",
 		)
 	)
