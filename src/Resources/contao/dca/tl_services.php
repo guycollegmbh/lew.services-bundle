@@ -23,12 +23,9 @@
  * @author GUYCOLLE GMBH / Patrick Grob
  */
 
-
- 
 $GLOBALS['TL_DCA']['tl_services'] = [
     'config' => [
         'dataContainer' => DC_Table::class,
-        'ctable' => ['tl_parts'],
         'enableVersioning' => true,
         'switchToEdit' => true,
         'sql' => [
