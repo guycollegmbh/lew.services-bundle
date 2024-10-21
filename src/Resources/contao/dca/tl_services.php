@@ -25,12 +25,11 @@ $GLOBALS['TL_DCA']['tl_services'] = array(
 			)
 		),
 	),
-
 	'list' => array(
 		'sorting' => array(
-			'mode' => 1,
+			'mode' => 2,
 			'fields' => array('title'),
-			'panelLayout' => 'filter;search,limit',
+			'panelLayout' => 'filter;sort,search,limit'
 		),
 		'global_operations' => array(
 			'all' => array(
@@ -68,8 +67,7 @@ $GLOBALS['TL_DCA']['tl_services'] = array(
 				'href' => 'act=delete',
 				'icon' => 'delete.gif',
 				'attributes' => 'onclick="if(!confirm(\'' . ($GLOBALS['TL_LANG']['MSC']['deleteConfirm'] ?? '') . '\'))return false;Backend.getScrollOffset()"',
-			),
-			
+			),	
 		)
 	),
 	'palettes' => array(
