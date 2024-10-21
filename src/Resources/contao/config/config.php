@@ -1,8 +1,8 @@
 <?php
 
-$GLOBALS['BE_MOD']['content']['tl_services'] = array(
+$GLOBALS['BE_MOD']['content']['services'] = array(
 	'tables' => array(
 		'tl_services'
 	),
-	'icon' => 'bundles/rocksolidslider/img/icon.png',
+	'icon' => 'bundles/tl_services/img/icon.png',
 );
