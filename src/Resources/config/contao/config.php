@@ -1,3 +1,3 @@
 <?php
 
-$GLOBALS['BE_MOD']['LEW']['content']['tables'][] = 'Angebote';
+$GLOBALS['BE_MOD']['LEW']['content']['services'][] = 'Angebote';
