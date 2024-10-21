@@ -74,7 +74,7 @@ $GLOBALS['TL_DCA']['tl_services'] = array
 	// Palettes
 	'palettes' => array
 	(
-		'default'       => '{legend_personal_data},title'
+		'default'       => '{legend_title},title'
 	),
 	// Fields
 	'fields'   => array
