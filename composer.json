@@ -19,8 +19,7 @@
         "source": "https://bitbucket.org/guycolle-clients/lew.services-bundle"
     },
     "require": {
-        "php": "^7.4 || ^8.0",
-        "contao/core-bundle": "^4.13",
+        "contao/core-bundle": "^5.3",
         "symfony/config": "^5.4",
         "symfony/dependency-injection": "^5.4",
         "symfony/http-kernel": "^5.4"
