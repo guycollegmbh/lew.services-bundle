@@ -53,6 +53,12 @@ $GLOBALS['TL_DCA']['tl_services'] = [
 				'icon' => version_compare(\Contao\CoreBundle\ContaoCoreBundle::getVersion(), '5.0', '<') ? 'edit.svg' : 'children.svg',
 				'attributes' => 'class="contextmenu"',
 			),
+			'editheader' => array(
+				'label' => &$GLOBALS['TL_LANG']['tl_services']['editheader'],
+				'href' => 'act=edit',
+				'icon' => version_compare(\Contao\CoreBundle\ContaoCoreBundle::getVersion(), '5.0', '<') ? 'header.svg' : 'edit.svg',
+				'attributes' => 'class="edit-header"',
+			),
 			'copy' => array(
 				'label' => &$GLOBALS['TL_LANG']['tl_services']['copy'],
 				'href' => 'act=paste&amp;mode=copy',
