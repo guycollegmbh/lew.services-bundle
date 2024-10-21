@@ -3,9 +3,9 @@
 declare(strict_types=1);
 
 /*
- * This file is part of [package name].
+ * This file is part of Services Bundle.
  *
- * (c) John Doe
+ * (c) GUYCOLLE GMBH / Patrick Grob
  *
  * @license LGPL-3.0-or-later
  */
