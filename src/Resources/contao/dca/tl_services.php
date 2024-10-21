@@ -38,7 +38,7 @@ $GLOBALS['TL_DCA']['tl_services'] = array(
 	(
 		'sorting' => array
 		(
-			'mode'                    => 2
+			'mode'                    => 2,
 			'fields'                  => array('title DESC'),
 			'headerFields'            => array('title', 'jumpTo', 'tstamp', 'protected'),
 			'panelLayout'             => 'filter;sort,search,limit',
