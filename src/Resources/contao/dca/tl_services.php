@@ -43,26 +43,37 @@ $GLOBALS['TL_DCA']['tl_services'] = [
             'panelLayout' => 'search,limit'
         ],
         'label' => [
-            'fields' => ['name'],
+            'fields' => ['title'],
             'format' => '%s',
         ],
         'operations' => [
-            'edit' => [
-                'href' => 'table=tl_parts',
-                'icon' => 'edit.svg',
-            ],
-            'editheader' => [
-                'href' => 'act=edit',
-                'icon' => 'header.svg',
-            ],
-            'delete' => [
-                'href' => 'act=delete',
-                'icon' => 'delete.svg',
-            ],
-            'show' => [
-                'href' => 'act=show',
-                'icon' => 'show.svg'
-            ],
+           'edit' => array(
+				'label' => &$GLOBALS['TL_LANG']['tl_services']['edit'],
+				'href' => 'table=tl_content',
+				'icon' => version_compare(\Contao\CoreBundle\ContaoCoreBundle::getVersion(), '5.0', '<') ? 'edit.svg' : 'children.svg',
+				'attributes' => 'class="contextmenu"',
+			),
+			'copy' => array(
+				'label' => &$GLOBALS['TL_LANG']['tl_services']['copy'],
+				'href' => 'act=paste&amp;mode=copy',
+				'icon' => 'copy.gif',
+			),
+			'cut' => array(
+				'label' => &$GLOBALS['TL_LANG']['tl_services']['cut'],
+				'href' => 'act=paste&amp;mode=cut',
+				'icon' => 'cut.gif',
+			),
+			'delete' => array(
+				'label' => &$GLOBALS['TL_LANG']['tl_services']['delete'],
+				'href' => 'act=delete',
+				'icon' => 'delete.gif',
+				'attributes' => 'onclick="if(!confirm(\'' . ($GLOBALS['TL_LANG']['MSC']['deleteConfirm'] ?? '') . '\'))return false;Backend.getScrollOffset()"',
+			),
+			'show' => array(
+				'label' => &$GLOBALS['TL_LANG']['tl_services']['show'],
+				'href' => 'act=show',
+				'icon' => 'show.gif',
+			)
         ],
     ],
 	'fields' => [
