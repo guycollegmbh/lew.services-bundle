@@ -126,36 +126,38 @@ $GLOBALS['TL_DCA']['tl_services'] = [
 			'sql'           => "blob NULL"
         ],
         'links' => [
-            'label' => ['Mehrere Einträge', 'Fügen Sie mehrere Datensätze hinzu'],
+            'label' => &$GLOBALS['TL_LANG']['tl_services']['links'],
+            'exclude' => true,
             'inputType' => 'list',
             'eval' => [
+                'mandatory' => false,
                 'multiple' => true,
-                'allowAdd' => true,
-                'allowDelete' => true,
-                'allowMove' => true,
+                'allowHtml' => true,
+                'tl_class' => 'clr',
                 'fields' => [
+                    'url' => [
+                        'label' => &$GLOBALS['TL_LANG']['tl_services']['links_url'],
+                        'inputType' => 'url',
+                        'eval' => ['mandatory' => true, 'maxlength' => 255]
+                    ],
                     'title' => [
-                        'label' => ['Titel', ''],
+                        'label' => &$GLOBALS['TL_LANG']['tl_services']['links_title'],
                         'inputType' => 'text',
-                        'eval' => ['mandatory' => true]
+                        'eval' => ['mandatory' => true, 'maxlength' => 255]
                     ],
                     'description' => [
-                        'label' => ['Beschreibung', ''],
+                        'label' => &$GLOBALS['TL_LANG']['tl_services']['links_description'],
                         'inputType' => 'textarea',
-                        'eval' => ['rte' => 'tinyMCE']
-                    ],
-                    'url' => [
-                        'label' => ['URL', ''],
-                        'inputType' => 'text',
-                        'eval' => ['rgxp' => 'url']
+                        'eval' => ['rte' => 'tinyMCE', 'tl_class' => 'clr']
                     ]
                 ]
             ],
             'sql' => [
                 'type' => 'blob',
-                'notnull' => false,
+                'notnull' => false
             ]
         ],
+    ],
     ],
 	'palettes' => [
         'default' => '{beschreibung_legend},name,beschreibung;{zusaetlicheinformationen_legend},zuweisendestelle,wohnkanton;{detailseite_legend},detailseite;{links_legend},links,detailseite'
