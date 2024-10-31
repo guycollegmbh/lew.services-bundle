@@ -159,7 +159,7 @@ $GLOBALS['TL_DCA']['tl_services'] = [
         ],
     ],
 	'palettes' => [
-        'default' => '{beschreibung_legend},name,beschreibung;{zusaetlicheinformationen_legend},zuweisendestelle,wohnkanton;{detailseite_legend},detailseite;{links_legend},links,detailseite'
+        'default' => '{beschreibung_legend},name,beschreibung;{zusaetlicheinformationen_legend},zuweisendestelle,wohnkanton;{detailseite_legend},detailseite;{links_legend},links'
     ],
 ];
 
