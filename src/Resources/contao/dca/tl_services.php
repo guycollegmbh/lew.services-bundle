@@ -73,12 +73,7 @@ $GLOBALS['TL_DCA']['tl_services'] = [
 				'label' => &$GLOBALS['TL_LANG']['tl_services']['show'],
 				'href' => 'act=show',
 				'icon' => 'show.gif',
-			)
-            'show' => array(
-				'label' => &$GLOBALS['TL_LANG']['tl_services']['show'],
-				'href' => 'act=show',
-				'icon' => 'show.gif',
-			),
+            ),
             'toggle' => array
             (
             'href' => 'act=toggle&field=published',
