@@ -117,6 +117,13 @@ $GLOBALS['TL_DCA']['tl_services'] = [
             'eval' => ['tl_class' => 'w50', 'maxlength' => 255, 'mandatory' => true],
             'sql' => ['type' => 'string', 'length' => 255, 'default' => '']
         ],
+        'zielgruppe' => [
+            'label' => &$GLOBALS['TL_LANG']['tl_services']['zielgruppe'],
+            'search' => true,
+            'inputType' => 'text',
+            'eval' => ['tl_class' => 'w50', 'maxlength' => 255, 'mandatory' => true],
+            'sql' => ['type' => 'string', 'length' => 255, 'default' => '']
+        ],
         'detailseite' => [
             'label' => &$GLOBALS['TL_LANG']['tl_services']['detailseite'],
             'search' => true,
@@ -135,9 +142,11 @@ $GLOBALS['TL_DCA']['tl_services'] = [
                         'label'     => &$GLOBALS['TL_LANG']['tl_theme']['linkttext'],
                         'exclude'   => true,
                         'inputType' => 'text',
-                        'eval'      => [
-                            'style'              => 'width:250px',
-                        ],
+                    ],
+                    'linktitel'      => [
+                        'label'     => &$GLOBALS['TL_LANG']['tl_theme']['linktitel'],
+                        'exclude'   => true,
+                        'inputType' => 'text',
                     ],
                     'linkurl' => [
                         'label'     => &$GLOBALS['TL_LANG']['tl_theme']['linkurl'],
@@ -145,21 +154,13 @@ $GLOBALS['TL_DCA']['tl_services'] = [
                         'inputType'     => 'pageTree',
                         'eval'          => array('fieldType'=>'radio', 'tl_class'=>'clr'),
                     ],
-                    'linktitel'      => [
-                        'label'     => &$GLOBALS['TL_LANG']['tl_theme']['linktitel'],
-                        'exclude'   => true,
-                        'inputType' => 'text',
-                        'eval'      => [
-                            'style'              => 'width:250px',
-                        ],
-                    ],
                 ],
             ],
             'sql'       => 'blob NULL',
         ],
     ],
 	'palettes' => [
-        'default' => '{beschreibung_legend},name,beschreibung;{zusaetlicheinformationen_legend},zuweisendestelle,wohnkanton;{detailseite_legend},detailseite;{links_legend},links'
+        'default' => '{beschreibung_legend},name,beschreibung;{zusaetlicheinformationen_legend},zuweisendestelle,wohnkanton,zielgruppe;{detailseite_legend},detailseite;{links_legend},links'
     ],
 ];
 
