@@ -85,7 +85,7 @@ $GLOBALS['TL_DCA']['tl_zielgruppen'] = [
 ];
 
 
-//Automatisches Erzuegen Alias "alias" aus Feld "ortschaft"
+//Automatisches Erzuegen Alias "alias" aus Feld "zielgruppe"
 class tl_zielgruppen extends Backend
 {
 
@@ -110,8 +110,7 @@ class tl_zielgruppen extends Backend
 			$varValue = StringUtil::generateAlias($dc->activeRecord->zielgruppe);
 		}
 
-		$objAlias = $this->Database->prepare("SELECT id FROM tl_zielgruppen WHERE alias=? AND id!=?")
-								   ->execute($varValue, $dc->id);
+		$objAlias = $this->Database->prepare("SELECT id FROM tl_zielgruppen WHERE alias=? AND id!=?")->execute($varValue, $dc->id);
 
 		// Check whether the event alias exists
 		if ($objAlias->numRows)
