@@ -107,7 +107,7 @@ $GLOBALS['TL_DCA']['tl_services'] = [
             'label' => &$GLOBALS['TL_LANG']['tl_services']['zuweisendestelle'],
             'search' => true,
             'inputType' => 'select',
-            'eval' => ['tl_class' => 'w50', 'maxlength' => 255,'includeBlankOption' => true,],
+            'eval' => ['tl_class' => 'w50 clr', 'maxlength' => 255,'includeBlankOption' => true,],
             'sql' => ['type' => 'string', 'length' => 255, 'default' => '']
         ],
         'wohnkanton' => [
@@ -121,7 +121,7 @@ $GLOBALS['TL_DCA']['tl_services'] = [
             'label' => &$GLOBALS['TL_LANG']['tl_services']['zielgruppe'],
             'search' => true,
             'inputType' => 'select',
-            'eval' => ['tl_class' => 'w50', 'maxlength' => 255,'includeBlankOption' => true,],
+            'eval' => ['tl_class' => 'w50 clr', 'maxlength' => 255,'includeBlankOption' => true,],
             'sql' => ['type' => 'string', 'length' => 255, 'default' => '']
         ],
         'detailseite' => [
@@ -136,7 +136,7 @@ $GLOBALS['TL_DCA']['tl_services'] = [
             'label' => &$GLOBALS['TL_LANG']['tl_services']['linktitel'],
             'search' => true,
             'inputType' => 'text',
-            'eval' => ['tl_class' => 'w50', 'maxlength' => 255, 'mandatory' => true],
+            'eval' => ['tl_class' => 'w50', 'maxlength' => 255],
             'sql' => ['type' => 'string', 'length' => 255, 'default' => '']
         ],
         'links' => [
@@ -168,12 +168,13 @@ $GLOBALS['TL_DCA']['tl_services'] = [
                         'eval'          => array('fieldType'=>'radio', 'tl_class'=>'clr'),
                     ],
                 ],
+                'tl_class' => 'clr',
             ],
             'sql'       => 'blob NULL',
         ],
     ],
 	'palettes' => [
-        'default' => '{beschreibung_legend},name,beschreibung;{zusaetlicheinformationen_legend},zuweisendestelle,wohnkanton,zielgruppe;{detailseite_legend},detailseite;{links_legend},linktitel,links'
+        'default' => '{beschreibung_legend},name,beschreibung;{zusaetlicheinformationen_legend},wohnkanton,zuweisendestelle,zielgruppe;{detailseite_legend},detailseite;{links_legend},linktitel,links'
     ],
 ];
 
