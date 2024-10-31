@@ -61,7 +61,7 @@ $GLOBALS['TL_DCA']['tl_zielgruppen'] = [
             'sql' => ['type' => 'integer', 'unsigned' => true, 'default' => 0]
         ],
         'zielgruppe' => [
-            'label' => &$GLOBALS['TL_LANG']['tl_zielgruppen']['name'],
+            'label' => &$GLOBALS['TL_LANG']['tl_zielgruppen']['zielgruppe'],
             'search' => true,
             'inputType' => 'text',
             'eval' => ['tl_class' => 'w50', 'maxlength' => 255, 'mandatory' => true],
@@ -71,7 +71,7 @@ $GLOBALS['TL_DCA']['tl_zielgruppen'] = [
             'label' => &$GLOBALS['TL_LANG']['tl_zielgruppen']['alias'],
             'search' => true,
             'inputType' => 'text',
-            'eval' => ['rgxp'=>'alias', 'doNotCopy'=>true, 'unique'=>true, 'maxlength'=>128, 'tl_class'=>'w50 clr'],
+            'eval' => ['rgxp'=>'alias', 'doNotCopy'=>true, 'unique'=>true, 'maxlength'=>255, 'tl_class'=>'w50 clr'],
             'save_callback' => array
 			(
 				array('tl_zielgruppen', 'generateAlias')
