@@ -9,6 +9,9 @@ $GLOBALS['TL_LANG']['tl_services']['detailseite_legend'] = 'Detailseite Angebot'
 $GLOBALS['TL_LANG']['tl_services']['name'][0] = 'Name';
 $GLOBALS['TL_LANG']['tl_services']['name'][1] = '';
 
+$GLOBALS['TL_LANG']['tl_services']['beschreibung'][0] = 'Beschreibung';
+$GLOBALS['TL_LANG']['tl_services']['beschreibung'][1] = '';
+
 $GLOBALS['TL_LANG']['tl_services']['zuweisendestelle'][0] = 'Zuweisende Stelle';
 $GLOBALS['TL_LANG']['tl_services']['zuweisendestelle'][1] = '';
 

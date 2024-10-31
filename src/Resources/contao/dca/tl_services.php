@@ -125,6 +125,40 @@ $GLOBALS['TL_DCA']['tl_services'] = [
 			'eval'          => array('fieldType'=>'radio', 'tl_class'=>'clr'),
 			'sql'           => "blob NULL"
         ],
+        'links' => [
+            'label' => ['Mehrere Einträge', 'Fügen Sie mehrere Datensätze hinzu'],
+            'inputType' => 'list',
+            'eval' => [
+                'multiple' => true,
+                'allowAdd' => true,
+                'allowDelete' => true,
+                'allowMove' => true,
+                'fields' => [
+                    'title' => [
+                        'label' => ['Titel', ''],
+                        'inputType' => 'text',
+                        'eval' => ['mandatory' => true]
+                    ],
+                    'description' => [
+                        'label' => ['Beschreibung', ''],
+                        'inputType' => 'textarea',
+                        'eval' => ['rte' => 'tinyMCE']
+                    ],
+                    'url' => [
+                        'label' => ['URL', ''],
+                        'inputType' => 'text',
+                        'eval' => ['rgxp' => 'url']
+                    ]
+                ]
+            ],
+            'sql' => [
+                'type' => 'blob',
+                'notnull' => false,
+            ]
+        ],
+
+
+
     ],
 	'palettes' => [
         'default' => '{beschreibung_legend},name,beschreibung;{zusaetlicheinformationen_legend},zuweisendestelle,wohnkanton;{detailseite_legend},detailseite'
