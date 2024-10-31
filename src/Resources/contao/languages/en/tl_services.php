@@ -28,6 +28,9 @@ $GLOBALS['TL_LANG']['tl_services']['detailseite'][1] = '';
 $GLOBALS['TL_LANG']['tl_services']['linkueberschrift'][0] = 'Links Überschrift';
 $GLOBALS['TL_LANG']['tl_services']['linkueberschrift'][1] = '';
 
+$GLOBALS['TL_LANG']['tl_services']['links'][0] = 'Links';
+$GLOBALS['TL_LANG']['tl_services']['links'][1] = '';
+
 $GLOBALS['TL_LANG']['tl_services']['linkurl'][0] = 'Link URL';
 $GLOBALS['TL_LANG']['tl_services']['linkurl'][1] = '';
 
