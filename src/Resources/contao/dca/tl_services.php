@@ -76,7 +76,7 @@ $GLOBALS['TL_DCA']['tl_services'] = [
             ),
             'toggle' => array(
                 'href' => 'act=toggle&field=published',
-                'icon' => 'visible.svg',
+                'icon' => 'visible.gif',
                 'button_callback' => array('tl_services', 'toggleIcon')
             ),
         ],
