@@ -85,6 +85,7 @@ $GLOBALS['TL_DCA']['tl_services'] = [
             'label' => &$GLOBALS['TL_LANG']['tl_services']['zuweisendestelle'],
             'search' => true,
             'inputType' => 'select',
+            'options_callback'=> array('tl_services_functions','getZuweisendestellen'),
             'eval' => ['tl_class' => 'w50 clr', 'maxlength' => 255,'includeBlankOption' => true,],
             'sql' => ['type' => 'string', 'length' => 255, 'default' => '']
         ],
@@ -184,6 +185,22 @@ class tl_services_functions extends Backend
 		while ($objZielgruppen->next())
 		{
 			$return[$objZielgruppen->id] = $objZielgruppen->zielgruppe;
+		}
+		return $return;
+	}
+
+    public function getZuweisendestellen($dc)
+	{
+		$return = array();
+		$objZuweisendestellen = Database::getInstance()->execute('SELECT DISTINCT * FROM tl_zuweisendestellen');
+
+		if ($objZuweisendestellen->numRows < 1)
+		{
+			return array();
+		}
+		while ($objZuweisendestellen->next())
+		{
+			$return[$objZuweisendestellen->id] = $objZuweisendestellen->zuweisendeStelle;
 		}
 		return $return;
 	}
