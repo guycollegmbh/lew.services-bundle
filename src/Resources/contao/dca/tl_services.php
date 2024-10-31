@@ -46,13 +46,13 @@ $GLOBALS['TL_DCA']['tl_services'] = [
             'fields' => ['name'],
             'format' => '%s',
         ],
-        'operations' => [
+        'operations' => array(
             'edit',
             'copy',
             'delete',
-            'show'
+            'sho'
             'toggle'
-        ],
+        ),
     ],
 	'fields' => [
         'id' => [
