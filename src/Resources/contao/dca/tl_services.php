@@ -193,7 +193,7 @@ $GLOBALS['TL_DCA']['tl_services'] = [
     ],
 ];
 
-class tl_ortschaft extends System 
+class tl_services extends System 
 {
     public function toggleIcon($row, $href, $label, $title, $icon, $attributes) {
 
