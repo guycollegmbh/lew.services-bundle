@@ -38,12 +38,12 @@ $GLOBALS['TL_DCA']['tl_zuweisendestellen'] = [
 	'list' => [
         'sorting' => [
             'mode' => DataContainer::MODE_SORTED,
-            'fields' => ['zielgruppe'],
+            'fields' => ['zuweisendestelle'],
             'flag' => DataContainer::SORT_INITIAL_LETTER_ASC,
             'panelLayout' => 'search,limit'
         ],
         'label' => [
-            'fields' => ['zielgruppe'],
+            'fields' => ['zuweisendestelle'],
             'format' => '%s',
         ],
         'operations' => [
