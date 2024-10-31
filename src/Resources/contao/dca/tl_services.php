@@ -200,7 +200,7 @@ class tl_services_functions extends Backend
 		}
 		while ($objZuweisendestellen->next())
 		{
-			$return[$objZuweisendestellen->id] = $objZuweisendestellen->zuweisendeStelle;
+			$return[$objZuweisendestellen->id] = $objZuweisendestellen->zuweisendestelle;
 		}
 		return $return;
 	}
