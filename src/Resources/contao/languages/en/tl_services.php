@@ -23,7 +23,7 @@ $GLOBALS['TL_LANG']['tl_services']['zielgruppe'][0] = 'Zielgruppe';
 $GLOBALS['TL_LANG']['tl_services']['zielgruppe'][1] = ''
 
 $GLOBALS['TL_LANG']['tl_services']['detailseite'][0] = 'Detailseite Angebot';
-$GLOBALS['TL_LANG']['tl_services']['detailseite'][1] = '';;
+$GLOBALS['TL_LANG']['tl_services']['detailseite'][1] = '';
 
 $GLOBALS['TL_LANG']['tl_services']['linkueberschrift'][0] = 'Links Überschrift';
 $GLOBALS['TL_LANG']['tl_services']['linkueberschrift'][1] = '';
