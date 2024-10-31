@@ -91,7 +91,7 @@ $GLOBALS['TL_DCA']['tl_services'] = [
         ],
         'zuweisendestelle' => [
             'search' => true,
-            'inputType' => 'text',
+            'inputType' => 'select',
             'eval' => ['tl_class' => 'w50', 'maxlength' => 255, 'mandatory' => true],
             'sql' => ['type' => 'string', 'length' => 255, 'default' => '']
         ],
@@ -101,7 +101,7 @@ $GLOBALS['TL_DCA']['tl_services'] = [
             'eval' => ['tl_class' => 'w50', 'maxlength' => 255, 'mandatory' => true],
             'sql' => ['type' => 'string', 'length' => 255, 'default' => '']
         ],
-        'detailpage' => [
+        'detailseite' => [
             'search' => true,
             'inputType'     => 'pageTree',
             'rootNodes'     => array(4),
@@ -110,7 +110,7 @@ $GLOBALS['TL_DCA']['tl_services'] = [
         ],
     ],
 	'palettes' => [
-        'default' => '{title_legend},name;{teaser_legend},zuweisendestelle,wohnkanton'
+        'default' => '{title_legend},name;{teaser_legend},zuweisendestelle,wohnkanton;{detailseite_legend},detailseite'
     ],
 ];
 
