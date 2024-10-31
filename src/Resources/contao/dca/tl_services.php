@@ -131,8 +131,8 @@ $GLOBALS['TL_DCA']['tl_services'] = [
             'inputType' => 'multiColumnWizard',
             'eval'      => [
                 'columnFields' => [
-                    'linktitel'      => [
-                        'label'     => &$GLOBALS['TL_LANG']['tl_theme']['linktitel'],
+                    'linkttext'      => [
+                        'label'     => &$GLOBALS['TL_LANG']['tl_theme']['linkttext'],
                         'exclude'   => true,
                         'inputType' => 'text',
                         'eval'      => [
@@ -143,8 +143,15 @@ $GLOBALS['TL_DCA']['tl_services'] = [
                         'label'     => &$GLOBALS['TL_LANG']['tl_theme']['linkurl'],
                         'exclude'   => true,
                         'inputType'     => 'pageTree',
-                        'rootNodes'     => array(4),
                         'eval'          => array('fieldType'=>'radio', 'tl_class'=>'clr'),
+                    ],
+                    'linktitel'      => [
+                        'label'     => &$GLOBALS['TL_LANG']['tl_theme']['linktitel'],
+                        'exclude'   => true,
+                        'inputType' => 'text',
+                        'eval'      => [
+                            'style'              => 'width:250px',
+                        ],
                     ],
                 ],
             ],
