@@ -20,4 +20,3 @@ $GLOBALS['BE_MOD']['lernwerk']['zuweisendestellen'] = array(
 	),
 	'icon' => 'bundles/tl_services/img/icon.png',
 );
-

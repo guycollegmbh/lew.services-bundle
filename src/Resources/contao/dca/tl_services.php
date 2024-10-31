@@ -99,6 +99,7 @@ $GLOBALS['TL_DCA']['tl_services'] = [
             'label' => &$GLOBALS['TL_LANG']['tl_services']['zielgruppe'],
             'search' => true,
             'inputType' => 'select',
+            'options_callback'=> array('tl_services_functions','getZielgruppen'),
             'eval' => ['tl_class' => 'w50 clr', 'maxlength' => 255,'includeBlankOption' => true,],
             'sql' => ['type' => 'string', 'length' => 255, 'default' => '']
         ],
@@ -165,3 +166,26 @@ $GLOBALS['TL_DCA']['tl_services'] = [
         'default' => '{beschreibung_legend},name,beschreibung;{zusaetlicheinformationen_legend},wohnkanton,zuweisendestelle,zielgruppe;{detailseite_legend},detailseite;{links_legend},linkueberschrift,links;{published_legend},published'
     ],
 ];
+
+
+
+class tl_services_functions extends Backend
+{
+
+    public function getZielgruppen($dc)
+	{
+		$return = array();
+		$objZielgruppen = Database::getInstance()->execute('SELECT DISTINCT * FROM tl_zielgruppen');
+
+		if ($objZielgruppen->numRows < 1)
+		{
+			return array();
+		}
+		while ($objZielgruppen->next())
+		{
+			$return[$objZielgruppen->id] = $objZielgruppen->zielgruppe;
+		}
+		return $return;
+	}
+
+}
