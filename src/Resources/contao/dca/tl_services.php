@@ -96,7 +96,7 @@ $GLOBALS['TL_DCA']['tl_services'] = [
             'inputType' => 'textarea',
             'eval' => [
                 'rte' => 'tinyMCE',
-                'tl_class' => 'w50 clr'
+                'tl_class' => 'w100 clr'
             ],
             'sql' => [
                 'type' => 'text',
