@@ -43,7 +43,7 @@ $GLOBALS['TL_DCA']['tl_services'] = [
             'panelLayout' => 'search,limit'
         ],
         'label' => [
-            'fields' => ['title'],
+            'fields' => ['name'],
             'format' => '%s',
         ],
         'operations' => [
