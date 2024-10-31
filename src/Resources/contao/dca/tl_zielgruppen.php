@@ -18,7 +18,7 @@
  use Contao\System;
 
 /**
- * Services DCA
+ * Hilfstabelle Zielgruppen DCA
  *
  * @author GUYCOLLE GMBH / Patrick Grob
  */
