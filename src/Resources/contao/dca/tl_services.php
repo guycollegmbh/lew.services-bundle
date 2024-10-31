@@ -132,8 +132,8 @@ $GLOBALS['TL_DCA']['tl_services'] = [
 			'eval'          => array('fieldType'=>'radio', 'tl_class'=>'clr'),
 			'sql'           => "blob NULL"
         ],
-        'linktitel' => [
-            'label' => &$GLOBALS['TL_LANG']['tl_services']['linktitel'],
+        'linkueberschrift' => [
+            'label' => &$GLOBALS['TL_LANG']['tl_services']['linkueberschrift'],
             'search' => true,
             'inputType' => 'text',
             'eval' => ['tl_class' => 'w50', 'maxlength' => 255],
@@ -146,7 +146,7 @@ $GLOBALS['TL_DCA']['tl_services'] = [
             'eval'      => [
                 'columnFields' => [
                     'linkttext'      => [
-                        'label'     => &$GLOBALS['tl_services']['tl_theme']['linkttext'],
+                        'label'     => &$GLOBALS['TL_LANG']['tl_services']['linkttext'],
                         'exclude'   => true,
                         'inputType' => 'text',
                         'eval'      => [
@@ -154,7 +154,7 @@ $GLOBALS['TL_DCA']['tl_services'] = [
                         ],
                     ],
                     'linktitel'      => [
-                        'label'     => &$GLOBALS['tl_services']['tl_theme']['linktitel'],
+                        'label'     => &$GLOBALS['TL_LANG']['tl_services']['linktitel'],
                         'exclude'   => true,
                         'inputType' => 'text',
                         'eval'      => [
@@ -162,7 +162,7 @@ $GLOBALS['TL_DCA']['tl_services'] = [
                         ],
                     ],
                     'linkurl' => [
-                        'label'     => &$GLOBALS['tl_services']['tl_theme']['linkurl'],
+                        'label'     => &$GLOBALS['TL_LANG']['tl_services']['linkurl'],
                         'exclude'   => true,
                         'inputType'     => 'pageTree',
                         'eval'          => array('fieldType'=>'radio', 'tl_class'=>'clr'),
@@ -174,7 +174,7 @@ $GLOBALS['TL_DCA']['tl_services'] = [
         ],
     ],
 	'palettes' => [
-        'default' => '{beschreibung_legend},name,beschreibung;{zusaetlicheinformationen_legend},wohnkanton,zuweisendestelle,zielgruppe;{detailseite_legend},detailseite;{links_legend},linktitel,links'
+        'default' => '{beschreibung_legend},name,beschreibung;{zusaetlicheinformationen_legend},wohnkanton,zuweisendestelle,zielgruppe;{detailseite_legend},detailseite;{links_legend},linkueberschrift,links'
     ],
 ];
 
