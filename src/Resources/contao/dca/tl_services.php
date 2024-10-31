@@ -46,39 +46,21 @@ $GLOBALS['TL_DCA']['tl_services'] = [
             'fields' => ['name'],
             'format' => '%s',
         ],
-        'operations' => [
-			'editheader' => array(
-				'label' => &$GLOBALS['TL_LANG']['tl_services']['editheader'],
-				'href' => 'act=edit',
-				'icon' => version_compare(\Contao\CoreBundle\ContaoCoreBundle::getVersion(), '5.0', '<') ? 'header.svg' : 'edit.svg',
-				'attributes' => 'class="edit-header"',
+        'operations' => array
+		(
+			'edit',
+			'children',
+			'copy',
+			'cut',
+			'delete',
+			'toggle' => array
+			(
+				'href'                => 'act=toggle&amp;field=published',
+				'icon'                => 'visible.svg',
+				'showInHeader'        => true
 			),
-			'copy' => array(
-				'label' => &$GLOBALS['TL_LANG']['tl_services']['copy'],
-				'href' => 'act=paste&amp;mode=copy',
-				'icon' => 'copy.gif',
-			),
-			'cut' => array(
-				'label' => &$GLOBALS['TL_LANG']['tl_services']['cut'],
-				'href' => 'act=paste&amp;mode=cut',
-				'icon' => 'cut.gif',
-			),
-			'delete' => array(
-				'label' => &$GLOBALS['TL_LANG']['tl_services']['delete'],
-				'href' => 'act=delete',
-				'icon' => 'delete.gif',
-				'attributes' => 'onclick="if(!confirm(\'' . ($GLOBALS['TL_LANG']['MSC']['deleteConfirm'] ?? '') . '\'))return false;Backend.getScrollOffset()"',
-			),
-			'show' => array(
-				'label' => &$GLOBALS['TL_LANG']['tl_services']['show'],
-				'href' => 'act=show',
-				'icon' => 'show.gif',
-            ),
-            'toggle' => array(
-                'href' => 'act=toggle&field=published',
-                'icon' => 'visible.gif',
-                'button_callback' => array('tl_services', 'toggleIcon')
-            ),
+			'show'
+		)
         ],
     ],
 	'fields' => [
