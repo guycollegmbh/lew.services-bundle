@@ -28,5 +28,12 @@ $GLOBALS['TL_LANG']['tl_services']['detailseite'][1] = '';
 $GLOBALS['TL_LANG']['tl_services']['linkueberschrift'][0] = 'Links Überschrift';
 $GLOBALS['TL_LANG']['tl_services']['linkueberschrift'][1] = '';
 
+$GLOBALS['TL_LANG']['tl_services']['linkurl'][0] = 'Link URL';
+$GLOBALS['TL_LANG']['tl_services']['linkurl'][1] = '';
 
+$GLOBALS['TL_LANG']['tl_services']['linktext'][0] = 'Linktext';
+$GLOBALS['TL_LANG']['tl_services']['linktext'][1] = '';
+
+$GLOBALS['TL_LANG']['tl_services']['linktitel'][0] = 'Link Title-Tag';
+$GLOBALS['TL_LANG']['tl_services']['linktitel'][1] = '';
 

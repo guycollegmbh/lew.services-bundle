@@ -140,13 +140,13 @@ $GLOBALS['TL_DCA']['tl_services'] = [
             'sql' => ['type' => 'string', 'length' => 255, 'default' => '']
         ],
         'links' => [
-            'label'     => &$GLOBALS['TL_LANG']['tl_theme']['templateSelection'],
+            'label'     => &$GLOBALS['TL_LANG']['tl_services']['templateSelection'],
             'exclude'   => true,
             'inputType' => 'multiColumnWizard',
             'eval'      => [
                 'columnFields' => [
                     'linkttext'      => [
-                        'label'     => &$GLOBALS['TL_LANG']['tl_theme']['linkttext'],
+                        'label'     => &$GLOBALS['TL_LANG']['tl_services']['linkttext'],
                         'exclude'   => true,
                         'inputType' => 'text',
                         'eval'      => [
@@ -154,7 +154,7 @@ $GLOBALS['TL_DCA']['tl_services'] = [
                         ],
                     ],
                     'linktitel'      => [
-                        'label'     => &$GLOBALS['TL_LANG']['tl_theme']['linktitel'],
+                        'label'     => &$GLOBALS['TL_LANG']['tl_services']['linktitel'],
                         'exclude'   => true,
                         'inputType' => 'text',
                         'eval'      => [
@@ -162,7 +162,7 @@ $GLOBALS['TL_DCA']['tl_services'] = [
                         ],
                     ],
                     'linkurl' => [
-                        'label'     => &$GLOBALS['TL_LANG']['tl_theme']['linkurl'],
+                        'label'     => &$GLOBALS['TL_LANG']['tl_services']['linkurl'],
                         'exclude'   => true,
                         'inputType'     => 'pageTree',
                         'eval'          => array('fieldType'=>'radio', 'tl_class'=>'clr'),
