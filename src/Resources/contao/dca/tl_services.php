@@ -74,11 +74,10 @@ $GLOBALS['TL_DCA']['tl_services'] = [
 				'href' => 'act=show',
 				'icon' => 'show.gif',
             ),
-            'toggle' => array
-            (
-            'href' => 'act=toggle&field=published',
-            'icon' => 'visible.svg',
-            'button_callback' => array('tl_services', 'toggleIcon')
+            'toggle' => array(
+                'href' => 'act=toggle&field=published',
+                'icon' => 'visible.svg',
+                'button_callback' => array('tl_services', 'toggleIcon')
             ),
         ],
     ],
@@ -194,14 +193,16 @@ $GLOBALS['TL_DCA']['tl_services'] = [
     ],
 ];
 
+class tl_ortschaft extends System 
+{
+    public function toggleIcon($row, $href, $label, $title, $icon, $attributes) {
 
-public function toggleIcon($row, $href, $label, $title, $icon, $attributes) {
-
-    $href .= '&id=' . $row['id'];
-    
-    if (!$row['published']) {
-    $icon = 'invisible.svg';
+        $href .= '&id=' . $row['id'];
+        
+        if (!$row['published']) {
+        $icon = 'invisible.svg';
+        }
+        
+        return '' . Image::getHtml($icon, $label, 'data-icon="' . Image::getPath('visible.svg') . '" data-icon-disabled="' . Image::getPath('invisible.svg') . '" data-state="' . ($row['published'] ? 1 : 0) . '"') . ' ';
     }
-    
-    return '' . Image::getHtml($icon, $label, 'data-icon="' . Image::getPath('visible.svg') . '" data-icon-disabled="' . Image::getPath('invisible.svg') . '" data-state="' . ($row['published'] ? 1 : 0) . '"') . ' ';
 }
