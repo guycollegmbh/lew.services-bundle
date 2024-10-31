@@ -35,6 +35,7 @@ $GLOBALS['TL_DCA']['tl_services'] = [
             ],
         ],
     ],
+	
     'list' => array
 	(
 		'sorting' => array
@@ -47,7 +48,9 @@ $GLOBALS['TL_DCA']['tl_services'] = [
 		'operations' => array
 		(
 			'edit',
+			'children',
 			'copy',
+			'cut',
 			'delete',
 			'toggle' => array
 			(
@@ -55,6 +58,12 @@ $GLOBALS['TL_DCA']['tl_services'] = [
 				'icon'                => 'visible.svg',
 				'showInHeader'        => true
 			),
+			'feature' => array
+			(
+				'href'                => 'act=toggle&amp;field=featured',
+				'icon'                => 'featured.svg',
+			),
+			'show'
 		)
 	),
 	'fields' => [
