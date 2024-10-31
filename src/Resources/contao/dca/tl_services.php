@@ -142,11 +142,17 @@ $GLOBALS['TL_DCA']['tl_services'] = [
                         'label'     => &$GLOBALS['TL_LANG']['tl_theme']['linkttext'],
                         'exclude'   => true,
                         'inputType' => 'text',
+                        'eval'      => [
+                            'style'              => 'width:250px',
+                        ],
                     ],
                     'linktitel'      => [
                         'label'     => &$GLOBALS['TL_LANG']['tl_theme']['linktitel'],
                         'exclude'   => true,
                         'inputType' => 'text',
+                        'eval'      => [
+                            'style'              => 'width:250px',
+                        ],
                     ],
                     'linkurl' => [
                         'label'     => &$GLOBALS['TL_LANG']['tl_theme']['linkurl'],
