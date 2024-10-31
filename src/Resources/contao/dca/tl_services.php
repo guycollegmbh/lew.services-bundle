@@ -132,6 +132,13 @@ $GLOBALS['TL_DCA']['tl_services'] = [
 			'eval'          => array('fieldType'=>'radio', 'tl_class'=>'clr'),
 			'sql'           => "blob NULL"
         ],
+        'linktitel' => [
+            'label' => &$GLOBALS['TL_LANG']['tl_services']['linktitel'],
+            'search' => true,
+            'inputType' => 'text',
+            'eval' => ['tl_class' => 'w50', 'maxlength' => 255, 'mandatory' => true],
+            'sql' => ['type' => 'string', 'length' => 255, 'default' => '']
+        ],
         'links' => [
             'label'     => &$GLOBALS['TL_LANG']['tl_theme']['templateSelection'],
             'exclude'   => true,
@@ -143,7 +150,7 @@ $GLOBALS['TL_DCA']['tl_services'] = [
                         'exclude'   => true,
                         'inputType' => 'text',
                         'eval'      => [
-                            'style' => 'width:33%',
+                            'style' => 'width:350px',
                         ],
                     ],
                     'linktitel'      => [
@@ -151,14 +158,14 @@ $GLOBALS['TL_DCA']['tl_services'] = [
                         'exclude'   => true,
                         'inputType' => 'text',
                        'eval'      => [
-                            'style'  => 'width:33%',
+                            'style'  => 'width:250px',
                         ],
                     ],
                     'linkurl' => [
                         'label'     => &$GLOBALS['TL_LANG']['tl_theme']['linkurl'],
                         'exclude'   => true,
                         'inputType'     => 'pageTree',
-                        'eval'          => array('fieldType'=>'radio', 'tl_class'=>'clr','style' => 'width:33%',),
+                        'eval'          => array('fieldType'=>'radio', 'tl_class'=>'clr'),
                     ],
                 ],
             ],
@@ -166,7 +173,7 @@ $GLOBALS['TL_DCA']['tl_services'] = [
         ],
     ],
 	'palettes' => [
-        'default' => '{beschreibung_legend},name,beschreibung;{zusaetlicheinformationen_legend},zuweisendestelle,wohnkanton,zielgruppe;{detailseite_legend},detailseite;{links_legend},links'
+        'default' => '{beschreibung_legend},name,beschreibung;{zusaetlicheinformationen_legend},zuweisendestelle,wohnkanton,zielgruppe;{detailseite_legend},detailseite;{links_legend},linktitel,links'
     ],
 ];
 
