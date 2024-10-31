@@ -84,17 +84,19 @@ $GLOBALS['TL_DCA']['tl_services'] = [
             'sql' => ['type' => 'integer', 'unsigned' => true, 'default' => 0]
         ],
         'name' => [
+            'label' => &$GLOBALS['TL_LANG']['tl_services']['name'],
             'search' => true,
             'inputType' => 'text',
             'eval' => ['tl_class' => 'w50', 'maxlength' => 255, 'mandatory' => true],
             'sql' => ['type' => 'string', 'length' => 255, 'default' => '']
         ],
         'beschreibung' => [
+            'label' => &$GLOBALS['TL_LANG']['tl_services']['beschreibung'],
             'search' => true,
             'inputType' => 'textarea',
             'eval' => [
                 'rte' => 'tinyMCE',
-                'helpwizard' => true,
+                'tl_class' => 'w50'
             ],
             'sql' => [
                 'type' => 'text',
@@ -102,18 +104,21 @@ $GLOBALS['TL_DCA']['tl_services'] = [
             ],
         ],
         'zuweisendestelle' => [
+            'label' => &$GLOBALS['TL_LANG']['tl_services']['zuweisendestelle'],
             'search' => true,
             'inputType' => 'text',
             'eval' => ['tl_class' => 'w50', 'maxlength' => 255, 'mandatory' => true],
             'sql' => ['type' => 'string', 'length' => 255, 'default' => '']
         ],
         'wohnkanton' => [
+            'label' => &$GLOBALS['TL_LANG']['tl_services']['wohnkanton'],
             'search' => true,
             'inputType' => 'text',
             'eval' => ['tl_class' => 'w50', 'maxlength' => 255, 'mandatory' => true],
             'sql' => ['type' => 'string', 'length' => 255, 'default' => '']
         ],
         'detailseite' => [
+            'label' => &$GLOBALS['TL_LANG']['tl_services']['detailseite'],
             'search' => true,
             'inputType'     => 'pageTree',
             'rootNodes'     => array(4),
