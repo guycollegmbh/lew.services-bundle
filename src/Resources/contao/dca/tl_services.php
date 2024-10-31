@@ -47,33 +47,10 @@ $GLOBALS['TL_DCA']['tl_services'] = [
             'format' => '%s',
         ],
         'operations' => [
-			'editheader' => array(
-				'label' => &$GLOBALS['TL_LANG']['tl_services']['editheader'],
-				'href' => 'act=edit',
-				'icon' => version_compare(\Contao\CoreBundle\ContaoCoreBundle::getVersion(), '5.0', '<') ? 'header.svg' : 'edit.svg',
-				'attributes' => 'class="edit-header"',
-			),
-			'copy' => array(
-				'label' => &$GLOBALS['TL_LANG']['tl_services']['copy'],
-				'href' => 'act=paste&amp;mode=copy',
-				'icon' => 'copy.gif',
-			),
-			'cut' => array(
-				'label' => &$GLOBALS['TL_LANG']['tl_services']['cut'],
-				'href' => 'act=paste&amp;mode=cut',
-				'icon' => 'cut.gif',
-			),
-			'delete' => array(
-				'label' => &$GLOBALS['TL_LANG']['tl_services']['delete'],
-				'href' => 'act=delete',
-				'icon' => 'delete.gif',
-				'attributes' => 'onclick="if(!confirm(\'' . ($GLOBALS['TL_LANG']['MSC']['deleteConfirm'] ?? '') . '\'))return false;Backend.getScrollOffset()"',
-			),
-			'show' => array(
-				'label' => &$GLOBALS['TL_LANG']['tl_services']['show'],
-				'href' => 'act=show',
-				'icon' => 'show.gif',
-            ),
+            'edit',
+            'copy',
+            'delete',
+            'show'
             'toggle'
         ],
     ],
