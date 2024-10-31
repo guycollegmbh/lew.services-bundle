@@ -50,7 +50,7 @@ $GLOBALS['TL_DCA']['tl_services'] = [
             'edit',
             'copy',
             'delete',
-            'show'
+            'show',
             'toggle'
         ),
     ],
