@@ -107,21 +107,21 @@ $GLOBALS['TL_DCA']['tl_services'] = [
             'label' => &$GLOBALS['TL_LANG']['tl_services']['zuweisendestelle'],
             'search' => true,
             'inputType' => 'select',
-            'eval' => ['tl_class' => 'w50 clr', 'maxlength' => 255, 'includeBlankOption' => true],
+            'eval' => ['tl_class' => 'w50', 'maxlength' => 255, 'includeBlankOption' => true,],
             'sql' => ['type' => 'string', 'length' => 255, 'default' => '']
         ],
         'wohnkanton' => [
             'label' => &$GLOBALS['TL_LANG']['tl_services']['wohnkanton'],
             'search' => true,
             'inputType' => 'text',
-            'eval' => ['tl_class' => 'w50 clr', 'maxlength' => 255],
+            'eval' => ['tl_class' => 'w50', 'maxlength' => 255],
             'sql' => ['type' => 'string', 'length' => 255, 'default' => '']
         ],
         'zielgruppe' => [
             'label' => &$GLOBALS['TL_LANG']['tl_services']['zielgruppe'],
             'search' => true,
             'inputType' => 'select',
-            'eval' => ['tl_class' => 'w50 clr', 'maxlength' => 255, 'includeBlankOption' => true],
+            'eval' => ['tl_class' => 'w50', 'maxlength' => 255, 'includeBlankOption' => true,],
             'sql' => ['type' => 'string', 'length' => 255, 'default' => '']
         ],
         'detailseite' => [
@@ -140,13 +140,13 @@ $GLOBALS['TL_DCA']['tl_services'] = [
             'sql' => ['type' => 'string', 'length' => 255, 'default' => '']
         ],
         'links' => [
-            'label'     => &$GLOBALS['TL_LANG']['tl_services']['templateSelection'],
+            'label'     => &$GLOBALS['TL_LANG']['tl_theme']['templateSelection'],
             'exclude'   => true,
             'inputType' => 'multiColumnWizard',
             'eval'      => [
                 'columnFields' => [
                     'linkttext'      => [
-                        'label'     => &$GLOBALS['TL_LANG']['tl_services']['linkttext'],
+                        'label'     => &$GLOBALS['TL_LANG']['tl_theme']['linkttext'],
                         'exclude'   => true,
                         'inputType' => 'text',
                         'eval'      => [
@@ -154,7 +154,7 @@ $GLOBALS['TL_DCA']['tl_services'] = [
                         ],
                     ],
                     'linktitel'      => [
-                        'label'     => &$GLOBALS['TL_LANG']['tl_services']['linktitel'],
+                        'label'     => &$GLOBALS['TL_LANG']['tl_theme']['linktitel'],
                         'exclude'   => true,
                         'inputType' => 'text',
                         'eval'      => [
@@ -162,7 +162,7 @@ $GLOBALS['TL_DCA']['tl_services'] = [
                         ],
                     ],
                     'linkurl' => [
-                        'label'     => &$GLOBALS['TL_LANG']['tl_services']['linkurl'],
+                        'label'     => &$GLOBALS['TL_LANG']['tl_theme']['linkurl'],
                         'exclude'   => true,
                         'inputType'     => 'pageTree',
                         'eval'          => array('fieldType'=>'radio', 'tl_class'=>'clr'),
@@ -173,7 +173,7 @@ $GLOBALS['TL_DCA']['tl_services'] = [
         ],
     ],
 	'palettes' => [
-        'default' => '{beschreibung_legend},name,beschreibung;{zusaetlicheinformationen_legend},wohnkanton,zuweisendestelle,zielgruppe;{detailseite_legend},detailseite;{links_legend},linktitel,links'
+        'default' => '{beschreibung_legend},name,beschreibung;{zusaetlicheinformationen_legend},zuweisendestelle,wohnkanton,zielgruppe;{detailseite_legend},detailseite;{links_legend},linktitel,links'
     ],
 ];
 
