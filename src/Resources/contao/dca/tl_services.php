@@ -174,32 +174,3 @@ $GLOBALS['TL_DCA']['tl_services'] = [
         'default' => '{beschreibung_legend},name,beschreibung;{zusaetlicheinformationen_legend},wohnkanton,zuweisendestelle,zielgruppe;{detailseite_legend},detailseite;{links_legend},linkueberschrift,links;{published_legend},published'
     ],
 ];
-
-class tl_services extends System 
-{
-    public function toggleIcon($row, $href, $label, $title, $icon, $attributes)
-    {
-        $this->import('BackendUser', 'User');
-
-        if (strlen($this->Input->get('tid')))
-        {
-            $this->toggleVisibility($this->Input->get('tid'), ($this->Input->get('state') == 0));
-            $this->redirect($this->getReferer());
-        }
-
-        // Check permissions AFTER checking the tid, so hacking attempts are logged
-        if (!$this->User->isAdmin && !$this->User->hasAccess('tl_jobs::published', 'alexf'))
-        {
-            return '';
-        }
-
-        $href .= '&amp;id='.$this->Input->get('id').'&amp;tid='.$row['id'].'&amp;state='.$row[''];
-
-        if (!$row['published'])
-        {
-            $icon = 'invisible.gif';
-        }
-
-        return '<a href="'.$this->addToUrl($href).'" title="'.specialchars($title).'"'.$attributes.'>'.$this->generateImage($icon, $label).'</a> ';
-	}
-}
