@@ -20,7 +20,7 @@ $GLOBALS['TL_LANG']['tl_services']['wohnkanton'][0] = 'Wohnkanton';
 $GLOBALS['TL_LANG']['tl_services']['wohnkanton'][1] = '';
 
 $GLOBALS['TL_LANG']['tl_services']['zielgruppe'][0] = 'Zielgruppe';
-$GLOBALS['TL_LANG']['tl_services']['zielgruppe'][1] = ''
+$GLOBALS['TL_LANG']['tl_services']['zielgruppe'][1] = '';
 
 $GLOBALS['TL_LANG']['tl_services']['detailseite'][0] = 'Detailseite Angebot';
 $GLOBALS['TL_LANG']['tl_services']['detailseite'][1] = '';

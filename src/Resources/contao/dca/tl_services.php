@@ -106,22 +106,22 @@ $GLOBALS['TL_DCA']['tl_services'] = [
         'zuweisendestelle' => [
             'label' => &$GLOBALS['TL_LANG']['tl_services']['zuweisendestelle'],
             'search' => true,
-            'inputType' => 'text',
-            'eval' => ['tl_class' => 'w50', 'maxlength' => 255, 'mandatory' => true],
+            'inputType' => 'select',
+            'eval' => ['tl_class' => 'w50', 'maxlength' => 255,'includeBlankOption' => true,],
             'sql' => ['type' => 'string', 'length' => 255, 'default' => '']
         ],
         'wohnkanton' => [
             'label' => &$GLOBALS['TL_LANG']['tl_services']['wohnkanton'],
             'search' => true,
             'inputType' => 'text',
-            'eval' => ['tl_class' => 'w50', 'maxlength' => 255, 'mandatory' => true],
+            'eval' => ['tl_class' => 'w50', 'maxlength' => 255],
             'sql' => ['type' => 'string', 'length' => 255, 'default' => '']
         ],
         'zielgruppe' => [
             'label' => &$GLOBALS['TL_LANG']['tl_services']['zielgruppe'],
             'search' => true,
-            'inputType' => 'text',
-            'eval' => ['tl_class' => 'w50', 'maxlength' => 255, 'mandatory' => true],
+            'inputType' => 'select',
+            'eval' => ['tl_class' => 'w50', 'maxlength' => 255,'includeBlankOption' => true,],
             'sql' => ['type' => 'string', 'length' => 255, 'default' => '']
         ],
         'detailseite' => [
@@ -140,13 +140,13 @@ $GLOBALS['TL_DCA']['tl_services'] = [
             'sql' => ['type' => 'string', 'length' => 255, 'default' => '']
         ],
         'links' => [
-            'label'     => &$GLOBALS['TL_LANG']['tl_theme']['templateSelection'],
+            'label'     => &$GLOBALS['TL_LANG']['tl_services']['links'],
             'exclude'   => true,
             'inputType' => 'multiColumnWizard',
             'eval'      => [
                 'columnFields' => [
                     'linkttext'      => [
-                        'label'     => &$GLOBALS['TL_LANG']['tl_theme']['linkttext'],
+                        'label'     => &$GLOBALS['tl_services']['tl_theme']['linkttext'],
                         'exclude'   => true,
                         'inputType' => 'text',
                         'eval'      => [
@@ -154,15 +154,15 @@ $GLOBALS['TL_DCA']['tl_services'] = [
                         ],
                     ],
                     'linktitel'      => [
-                        'label'     => &$GLOBALS['TL_LANG']['tl_theme']['linktitel'],
+                        'label'     => &$GLOBALS['tl_services']['tl_theme']['linktitel'],
                         'exclude'   => true,
                         'inputType' => 'text',
-                       'eval'      => [
+                        'eval'      => [
                             'style'  => 'width:450px',
                         ],
                     ],
                     'linkurl' => [
-                        'label'     => &$GLOBALS['TL_LANG']['tl_theme']['linkurl'],
+                        'label'     => &$GLOBALS['tl_services']['tl_theme']['linkurl'],
                         'exclude'   => true,
                         'inputType'     => 'pageTree',
                         'eval'          => array('fieldType'=>'radio', 'tl_class'=>'clr'),
