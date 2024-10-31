@@ -111,7 +111,6 @@ $GLOBALS['TL_DCA']['tl_services'] = [
     ],
 	'palettes' => [
         'default' => '{title_legend},name;{teaser_legend},zuweisendestelle,wohnkanton'
-        'default' => '{title_legend},title,detailpage'
     ],
 ];
 
