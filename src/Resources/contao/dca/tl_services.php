@@ -74,6 +74,17 @@ $GLOBALS['TL_DCA']['tl_services'] = [
 				'href' => 'act=show',
 				'icon' => 'show.gif',
 			)
+            'show' => array(
+				'label' => &$GLOBALS['TL_LANG']['tl_services']['show'],
+				'href' => 'act=show',
+				'icon' => 'show.gif',
+			),
+            'toggle' => array
+            (
+            'href' => 'act=toggle&field=published',
+            'icon' => 'visible.svg',
+            'button_callback' => array('tl_services', 'toggleIcon')
+            ),
         ],
     ],
 	'fields' => [
@@ -172,10 +183,30 @@ $GLOBALS['TL_DCA']['tl_services'] = [
             ],
             'sql'       => 'blob NULL',
         ],
+        'published' => [
+            'label' => &$GLOBALS['TL_LANG']['tl_services']['published'],
+            'inputType' => 'checkbox',
+            'toggle' => true,
+            'eval' => array('tl_class' => 'clr'),
+            'sql' => [
+            'type' => 'boolean',
+            'default' => true,
+            ],
+        ],
     ],
 	'palettes' => [
-        'default' => '{beschreibung_legend},name,beschreibung;{zusaetlicheinformationen_legend},wohnkanton,zuweisendestelle,zielgruppe;{detailseite_legend},detailseite;{links_legend},linkueberschrift,links'
+        'default' => '{beschreibung_legend},name,beschreibung;{zusaetlicheinformationen_legend},wohnkanton,zuweisendestelle,zielgruppe;{detailseite_legend},detailseite;{links_legend},linkueberschrift,links;{published_legend},published'
     ],
 ];
 
 
+public function toggleIcon($row, $href, $label, $title, $icon, $attributes) {
+
+    $href .= '&id=' . $row['id'];
+    
+    if (!$row['published']) {
+    $icon = 'invisible.svg';
+    }
+    
+    return '' . Image::getHtml($icon, $label, 'data-icon="' . Image::getPath('visible.svg') . '" data-icon-disabled="' . Image::getPath('invisible.svg') . '" data-state="' . ($row['published'] ? 1 : 0) . '"') . ' ';
+}

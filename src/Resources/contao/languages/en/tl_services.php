@@ -5,6 +5,7 @@ $GLOBALS['TL_LANG']['tl_services']['beschreibung_legend'] = 'Name / Beschreibung
 $GLOBALS['TL_LANG']['tl_services']['zusaetlicheinformationen_legend'] = 'Zusätzliche Informationen';
 $GLOBALS['TL_LANG']['tl_services']['detailseite_legend'] = 'Detailseite Angebot';
 $GLOBALS['TL_LANG']['tl_services']['links_legend'] = 'Links';
+$GLOBALS['TL_LANG']['tl_services']['published_legend'] = 'Veröffentlichen';
 
 // Felder
 $GLOBALS['TL_LANG']['tl_services']['name'][0] = 'Name';
@@ -40,3 +41,5 @@ $GLOBALS['TL_LANG']['tl_services']['linktext'][1] = '';
 $GLOBALS['TL_LANG']['tl_services']['linktitel'][0] = 'Link Title-Tag';
 $GLOBALS['TL_LANG']['tl_services']['linktitel'][1] = '';
 
+$GLOBALS['TL_LANG']['tl_services']['published'][0] = 'Veröffentlichen';
+$GLOBALS['TL_LANG']['tl_services']['published'][1] = '';
