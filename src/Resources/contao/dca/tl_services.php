@@ -143,22 +143,22 @@ $GLOBALS['TL_DCA']['tl_services'] = [
                         'exclude'   => true,
                         'inputType' => 'text',
                         'eval'      => [
-                            'style'              => 'width:250px',
+                            'style' => 'width:33%',
                         ],
                     ],
                     'linktitel'      => [
                         'label'     => &$GLOBALS['TL_LANG']['tl_theme']['linktitel'],
                         'exclude'   => true,
                         'inputType' => 'text',
-                        'eval'      => [
-                            'style'              => 'width:250px',
+                       'eval'      => [
+                            'style'  => 'width:33%',
                         ],
                     ],
                     'linkurl' => [
                         'label'     => &$GLOBALS['TL_LANG']['tl_theme']['linkurl'],
                         'exclude'   => true,
                         'inputType'     => 'pageTree',
-                        'eval'          => array('fieldType'=>'radio', 'tl_class'=>'clr'),
+                        'eval'          => array('fieldType'=>'radio', 'tl_class'=>'clr','style' => 'width:33%',),
                     ],
                 ],
             ],
