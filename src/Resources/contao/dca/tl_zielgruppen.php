@@ -71,7 +71,11 @@ $GLOBALS['TL_DCA']['tl_zielgruppen'] = [
             'label' => &$GLOBALS['TL_LANG']['tl_zielgruppen']['alias'],
             'search' => true,
             'inputType' => 'text',
-            'eval' => ['tl_class' => 'w50', 'maxlength' => 255, 'mandatory' => true],
+            'eval' => ['rgxp'=>'alias', 'doNotCopy'=>true, 'unique'=>true, 'maxlength'=>128, 'tl_class'=>'w50 clr'],
+            'save_callback' => array
+			(
+				array('tl_zielgruppen', 'generateAlias')
+			),
             'sql' => ['type' => 'string', 'length' => 255, 'default' => '']
         ],
     ],
@@ -79,3 +83,47 @@ $GLOBALS['TL_DCA']['tl_zielgruppen'] = [
         'default' => '{zielgruppen_legend},zielgruppe,alias'
     ],
 ];
+
+
+//Automatisches Erzuegen Alias "alias" aus Feld "ortschaft"
+class tl_zielgruppen extends Backend
+{
+
+	/**
+	 * Auto-generate the event alias if it has not been set yet
+	 *
+	 * @param mixed         $varValue
+	 * @param DataContainer $dc
+	 *
+	 * @return mixed
+	 *
+	 * @throws Exception
+	 */
+	public function generateAlias($varValue, DataContainer $dc)
+	{
+		$autoAlias = false;
+
+		// Generate alias if there is none
+		if ($varValue == '')
+		{
+			$autoAlias = true;
+			$varValue = StringUtil::generateAlias($dc->activeRecord->zielgruppe);
+		}
+
+		$objAlias = $this->Database->prepare("SELECT id FROM tl_zielgruppen WHERE alias=? AND id!=?")
+								   ->execute($varValue, $dc->id);
+
+		// Check whether the event alias exists
+		if ($objAlias->numRows)
+		{
+			if (!$autoAlias)
+			{
+				throw new Exception(sprintf($GLOBALS['TL_LANG']['ERR']['aliasExists'], $varValue));
+			}
+
+			$varValue .= '-' . $dc->id;
+		}
+
+		return $varValue;
+	}
+}	
