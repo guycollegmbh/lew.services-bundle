@@ -23,4 +23,4 @@ $GLOBALS['BE_MOD']['lernwerk']['zuweisendestellen'] = array(
 
 
 
-$GLOBALS['FE_MOD']['miscellaneous']['skeleton'] = 'App\ContaoSkeletonBundle\Module\SkeletonModule';
+$GLOBALS['FE_MOD']['miscellaneous']['angebote'] = 'guycollegmbh\ServicesBundle\Module\ServicesModule';
