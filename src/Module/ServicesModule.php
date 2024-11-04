@@ -9,11 +9,11 @@ use Contao\BackendTemplate;
 use Contao\FrontendTemplate;
 use Contao\System;
 
-class ServicesModule extends Module
+class ServicesModule extends \Module
 {
     protected $strTemplate = 'mod_services';
 
-    public function generate(): string
+    public function generate()
     {
         if (TL_MODE === 'BE') {
             $template = new BackendTemplate('be_wildcard');
@@ -29,7 +29,7 @@ class ServicesModule extends Module
         return parent::generate();
     }
 
-    protected function compile(): void
+    protected function compile()
     {
         // Beispieldaten
         $items = [
