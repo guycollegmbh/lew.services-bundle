@@ -15,7 +15,7 @@ class ServicesModule extends Module
 
     public function generate()
     {
-        if (TL_MODE === 'BE') {
+        if (TL_MODE == 'BE') {
             $template = new BackendTemplate('be_wildcard');
             $template->wildcard = '### SKELETON MODUL ###';
             $template->title = $this->headline;
