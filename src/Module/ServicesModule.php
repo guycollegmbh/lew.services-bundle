@@ -9,7 +9,7 @@ use Contao\BackendTemplate;
 use Contao\FrontendTemplate;
 use Contao\System;
 
-class ServicesBundle extends Module
+class ServicesModule extends Module
 {
     protected $strTemplate = 'mod_services';
 
