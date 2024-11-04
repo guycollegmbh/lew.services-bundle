@@ -20,3 +20,7 @@ $GLOBALS['BE_MOD']['lernwerk']['zuweisendestellen'] = array(
 	),
 	'icon' => 'bundles/tl_services/img/icon.png',
 );
+
+
+
+$GLOBALS['FE_MOD']['miscellaneous']['skeleton'] = 'App\ContaoSkeletonBundle\Module\SkeletonModule';
