@@ -38,12 +38,12 @@ $GLOBALS['TL_DCA']['tl_services'] = [
 	'list' => [
         'sorting' => [
             'mode' => DataContainer::MODE_SORTED,
-            'fields' => ['name'],
+            'fields' => ['titel'],
             'flag' => DataContainer::SORT_INITIAL_LETTER_ASC,
             'panelLayout' => 'search,limit'
         ],
         'label' => [
-            'fields' => ['name'],
+            'fields' => ['titel'],
             'format' => '%s',
         ],
         'operations' => [
