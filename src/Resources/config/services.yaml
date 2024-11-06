@@ -6,10 +6,17 @@ services:
         public: false
 
     guycollegmbh\ServicesBundle\:
-        resource: '../../'    # Changed from '../src/' to '../../'
+        resource: '../../'
         exclude: '../../{DependencyInjection,Model,Resources}'
 
     guycollegmbh\ServicesBundle\Module\ServicesModule:
         public: true
+        shared: false
+        arguments:
+            - '@contao.framework'
+            - !abstract data
         tags:
-            - { name: 'contao.frontend_module', category: 'miscellaneous', template: 'mod_services', type: 'services' }
+            - name: 'contao.frontend_module'
+              category: 'miscellaneous'
+              template: 'mod_services'
+              type: 'services'
