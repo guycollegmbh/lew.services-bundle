@@ -1,7 +1,7 @@
 <?php
 
 //Legenden
-$GLOBALS['TL_LANG']['tl_services']['beschreibung_legend'] = 'Name / Beschreibung';
+$GLOBALS['TL_LANG']['tl_services']['beschreibung_legend'] = 'Titel / Beschreibung / Bild';
 $GLOBALS['TL_LANG']['tl_services']['zusaetlicheinformationen_legend'] = 'Zusätzliche Informationen';
 $GLOBALS['TL_LANG']['tl_services']['detailseite_legend'] = 'Detailseite Angebot';
 $GLOBALS['TL_LANG']['tl_services']['links_legend'] = 'Links';
