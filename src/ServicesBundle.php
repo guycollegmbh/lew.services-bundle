@@ -14,10 +14,6 @@ namespace guycollegmbh\ServicesBundle;
 
 use Symfony\Component\HttpKernel\Bundle\Bundle;
 
-class GuycollegmbhServicesBundle extends Bundle
+class ServicesBundle extends Bundle
 {
-    public function getPath(): string
-    {
-        return \dirname(__DIR__);
-    }
 }

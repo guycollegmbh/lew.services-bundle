@@ -10,21 +10,21 @@ declare(strict_types=1);
  * @license LGPL-3.0-or-later
  */
 
- namespace guycollegmbh\ServicesBundle\ContaoManager;
+namespace guycollegmbh\ServicesBundle\ContaoManager;
 
- use Contao\CoreBundle\ContaoCoreBundle;
- use Contao\ManagerPlugin\Bundle\BundlePluginInterface;
- use Contao\ManagerPlugin\Bundle\Config\BundleConfig;
- use Contao\ManagerPlugin\Bundle\Parser\ParserInterface;
- use guycollegmbh\ServicesBundle\GuycollegmbhServicesBundle;
- 
- class Plugin implements BundlePluginInterface
- {
-     public function getBundles(ParserInterface $parser): array
-     {
-         return [
-             BundleConfig::create(GuycollegmbhServicesBundle::class)
-                 ->setLoadAfter([ContaoCoreBundle::class])
-         ];
-     }
- }
+use Contao\CoreBundle\ContaoCoreBundle;
+use Contao\ManagerPlugin\Bundle\BundlePluginInterface;
+use Contao\ManagerPlugin\Bundle\Config\BundleConfig;
+use Contao\ManagerPlugin\Bundle\Parser\ParserInterface;
+use guycollegmbh\ServicesBundle\ServicesBundle;
+
+class Plugin implements BundlePluginInterface
+{
+    public function getBundles(ParserInterface $parser): array
+    {
+        return [
+            BundleConfig::create(ServicesBundle::class)
+                ->setLoadAfter([ContaoCoreBundle::class]),
+        ];
+    }
+}
