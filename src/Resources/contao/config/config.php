@@ -23,4 +23,4 @@ $GLOBALS['BE_MOD']['lernwerk']['zuweisendestellen'] = array(
 
 
 
-$GLOBALS['FE_MOD']['miscellaneous']['angebote'] = 'guycollegmbh\ServicesBundle\Module\servicesModule';
+$GLOBALS['FE_MOD']['miscellaneous']['angebote'] = 'guycollegmbh\ServicesBundle\Module\ServicesModule';
