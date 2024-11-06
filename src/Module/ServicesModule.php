@@ -15,7 +15,7 @@ class ServicesModule extends Module
 
     public function generate()
     {
-        if (System::getContainer()->get('contao.routing.scope_matcher')->isBackendRequest(System::getContainer()->get('request_stack')->getCurrentRequest() ?? Request::create(''))) {
+        if (System::getContainer()->get('contao.routing.scope_matcher')->isBackendRequest(System::getContainer()->get('request_stack')->getCurrentRequest())) {
             $template = new BackendTemplate('be_wildcard');
             $template->wildcard = '### '.utf8_strtoupper($GLOBALS['TL_LANG']['FMD']['services'][0]).' ###';
             $template->title = $this->headline;
