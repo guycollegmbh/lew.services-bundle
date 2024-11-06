@@ -19,16 +19,14 @@ use Symfony\Component\DependencyInjection\Loader\YamlFileLoader;
 
 class ServicesExtension extends Extension
 {
-/**
- * {@inheritdoc}
- */
-    public function load(array $mergedConfig, ContainerBuilder $container)
+    public function load(array $configs, ContainerBuilder $container): void
     {
         $loader = new YamlFileLoader(
             $container,
-            new FileLocator(__DIR__.'/../Resources/config')
+            // Navigate from current file location (DependencyInjection/) up to bundle root
+            new FileLocator(__DIR__ . '/../../config')
         );
 
-        $loader->load('services.yml');
+        $loader->load('services.yaml');
     }
 }
