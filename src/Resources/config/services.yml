@@ -1,3 +1,8 @@
 services:
     _defaults:
         autoconfigure: true
+    guycollegmbh\ServicesBundle\Module\ServicesModule:
+        public: true
+        arguments:
+            - '@contao.framework'
+            - '@service_container'
