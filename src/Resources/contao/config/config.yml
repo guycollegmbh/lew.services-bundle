@@ -1,3 +1,0 @@
-contao:
-    frontend_modules:
-        services: guycollegmbh\ServicesBundle\Module\ServicesModule
