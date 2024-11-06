@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace guycollegmbh\ServicesBundle\Module;
 
-use Contao\Module as ContaoModule;
+use Contao\Module; // Add this import
 use Contao\BackendTemplate;
 use Contao\FrontendTemplate;
 use Contao\System;
