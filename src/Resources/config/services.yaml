@@ -12,9 +12,7 @@ services:
     guycollegmbh\ServicesBundle\Module\ServicesModule:
         public: true
         shared: false
-        arguments:
-            - '@contao.framework'
-            - !abstract data
+        arguments: ['@contao.framework', null]  # Changed from !abstract data to null
         tags:
             - name: 'contao.frontend_module'
               category: 'miscellaneous'
