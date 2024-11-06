@@ -1,0 +1,22 @@
+<?php $this->extend('block_searchable'); ?>
+
+<?php $this->block('content'); ?>
+
+<div class="skeleton-module">
+    <?php if ($this->headline): ?>
+        <<?= $this->hl ?>><?= $this->headline ?></<?= $this->hl ?>>
+    <?php endif; ?>
+    <?= $this->message; ?>
+    <?php if ($this->items): ?>
+        <div class="items">
+            <?php foreach ($this->items as $item): ?>
+                <div class="item">
+                    <h3><?= $item['title'] ?></h3>
+                    <p><?= $item['text'] ?></p>
+                </div>
+            <?php endforeach; ?>
+        </div>
+    <?php endif; ?>
+</div>
+
+<?php $this->endblock(); ?>
