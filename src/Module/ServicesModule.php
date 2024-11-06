@@ -14,8 +14,6 @@ class ServicesModule extends Module
 {
     protected $strTemplate = 'mod_services';
 
-    <?php
-// ServicesModule.php
 
     public function generate()
     {
