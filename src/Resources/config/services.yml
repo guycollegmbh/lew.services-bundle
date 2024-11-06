@@ -1,3 +1,15 @@
 services:
     _defaults:
+        autowire: true
         autoconfigure: true
+        public: false
+
+    guycollegmbh\ServicesBundle\:
+        resource: '../../src/'
+        exclude: '../../src/{DependencyInjection,Model,Resources}'
+
+    # Explicitly register your module as a service
+    guycollegmbh\ServicesBundle\Module\ServicesModule:
+        public: true
+        tags:
+            - { name: 'contao.frontend_module', category: 'miscellaneous', template: 'mod_services', type: 'services' }
