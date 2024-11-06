@@ -61,8 +61,15 @@ $GLOBALS['TL_DCA']['tl_services'] = [
         'tstamp' => [
             'sql' => ['type' => 'integer', 'unsigned' => true, 'default' => 0]
         ],
-        'name' => [
-            'label' => &$GLOBALS['TL_LANG']['tl_services']['name'],
+        'titel' => [
+            'label' => &$GLOBALS['TL_LANG']['tl_services']['titel'],
+            'search' => true,
+            'inputType' => 'text',
+            'eval' => ['tl_class' => 'w50', 'maxlength' => 255, 'mandatory' => true],
+            'sql' => ['type' => 'string', 'length' => 255, 'default' => '']
+        ],
+        'marketingtitel' => [
+            'label' => &$GLOBALS['TL_LANG']['tl_services']['marketingtitel'],
             'search' => true,
             'inputType' => 'text',
             'eval' => ['tl_class' => 'w50', 'maxlength' => 255, 'mandatory' => true],
@@ -79,6 +86,24 @@ $GLOBALS['TL_DCA']['tl_services'] = [
             'sql' => [
                 'type' => 'text',
                 'notnull' => false,
+            ],
+        ],
+        'seitenbild' => [
+            'label' => &$GLOBALS['TL_LANG']['tl_services']['seitenbild'],
+            'inputType' => 'fileTree',
+            'eval' => [
+                'tl_class' => 'clr',
+                'fieldType' => 'radio',
+                'filesOnly' => true,
+                'extensions' => \Contao\Config::get('validImageTypes'),
+                'mandatory' => true,
+                'tl_class' => 'w50',
+            ],
+            'sql' => [
+                'type' => 'binary', 
+                'length' => 16, 
+                'notnull' => false, 
+                'fixed' => true
             ],
         ],
         'zuweisendestelle' => [
@@ -164,7 +189,7 @@ $GLOBALS['TL_DCA']['tl_services'] = [
         ],
     ],
 	'palettes' => [
-        'default' => '{beschreibung_legend},name,beschreibung;{zusaetlicheinformationen_legend},wohnkanton,zuweisendestelle,zielgruppe;{detailseite_legend},detailseite;{links_legend},linkueberschrift,links;{published_legend},published'
+        'default' => '{beschreibung_legend},titel,marketingtitel,beschreibung,seitenbild;{zusaetlicheinformationen_legend},wohnkanton,zuweisendestelle,zielgruppe;{detailseite_legend},detailseite;{links_legend},linkueberschrift,links;{published_legend},published'
     ],
 ];
 
