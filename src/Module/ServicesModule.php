@@ -32,8 +32,8 @@ class ServicesModule extends Module
 
     protected function compile()
     {
-        $this->Template->message = 'Hello World';
+        //$this->Template->message = 'Hello World';
         $objData = $this->Database->prepare("SELECT * FROM tl_services")->execute();
-        $this->Template->berufe = $objData->fetchAllAssoc();
+        $this->Template->services = $objData->fetchAllAssoc();
     }
 }
