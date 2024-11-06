@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace guycollegmbh\ServicesBundle\Module;
 
-use Contao\Module; // Add this import
+use Contao\Module;
 use Contao\BackendTemplate;
 use Contao\FrontendTemplate;
 use Contao\System;
@@ -27,13 +27,17 @@ class ServicesModule extends Module
             return $template->parse();
         }
 
+        // Add debug information
+        echo '<pre>';
+        var_dump(System::getContainer()->getParameter('contao.resources_paths'));
+        var_dump(\Contao\TemplateLoader::getFiles());
+        die();
+
         return parent::generate();
     }
 
     protected function compile()
     {
         $this->Template->message = 'Hello World';
-        //$objData = $this->Database->prepare("SELECT * FROM tl_berufe WHERE showonstart = 1 ORDER BY titel")->execute();
-        //$this->Template->berufe = $objData->fetchAllAssoc();
     }
 }
