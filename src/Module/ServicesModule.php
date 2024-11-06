@@ -4,12 +4,13 @@ declare(strict_types=1);
 
 namespace guycollegmbh\ServicesBundle\Module;
 
-use Contao\Module;
+use Contao\Module as ContaoModule;
 use Contao\BackendTemplate;
 use Contao\FrontendTemplate;
 use Contao\System;
+use Contao\StringUtil;
 
-class ServicesModule extends Module
+class ServicesModule extends ContaoModule
 {
     protected $strTemplate = 'mod_services';
 
@@ -17,7 +18,7 @@ class ServicesModule extends Module
     {
         if (System::getContainer()->get('contao.routing.scope_matcher')->isBackendRequest(System::getContainer()->get('request_stack')->getCurrentRequest())) {
             $template = new BackendTemplate('be_wildcard');
-            $template->wildcard = '### '.utf8_strtoupper($GLOBALS['TL_LANG']['FMD']['services'][0]).' ###';
+            $template->wildcard = '### ROCKSOLID SLIDER ###';
             $template->title = $this->headline;
             $template->id = $this->id;
             $template->link = $this->name;
