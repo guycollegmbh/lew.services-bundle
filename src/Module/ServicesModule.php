@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace guycollegmbh\ServicesBundle\Module;
 
-use Contao\Module;
+use Contao\Module; // Add this import
 use Contao\BackendTemplate;
 use Contao\FrontendTemplate;
 use Contao\System;
@@ -14,20 +14,18 @@ class ServicesModule extends Module
 {
     protected $strTemplate = 'mod_services';
 
-
     public function generate()
     {
         if (System::getContainer()->get('contao.routing.scope_matcher')->isBackendRequest(System::getContainer()->get('request_stack')->getCurrentRequest())) {
-            // ... backend code ...
-        }
+            $template = new BackendTemplate('be_wildcard');
+            $template->wildcard = '### LERNWERK ANGEBOTE ###';
+            $template->title = $this->headline;
+            $template->id = $this->id;
+            $template->link = $this->name;
+            $template->href = 'contao/main.php?do=themes&amp;table=tl_module&amp;act=edit&amp;id=' . $this->id;
 
-        // Add debugging
-        echo '<pre>';
-        echo "Template path: " . __DIR__ . "/../Resources/contao/templates/mod_services.html5\n";
-        echo "Template exists: " . (file_exists(__DIR__ . "/../Resources/contao/templates/mod_services.html5") ? 'true' : 'false') . "\n";
-        echo "Template readable: " . (is_readable(__DIR__ . "/../Resources/contao/templates/mod_services.html5") ? 'true' : 'false') . "\n";
-        var_dump(scandir(__DIR__ . "/../Resources/contao/templates/"));
-        die();
+            return $template->parse();
+        }
 
         return parent::generate();
     }
@@ -35,5 +33,7 @@ class ServicesModule extends Module
     protected function compile()
     {
         $this->Template->message = 'Hello World';
+        //$objData = $this->Database->prepare("SELECT * FROM tl_berufe WHERE showonstart = 1 ORDER BY titel")->execute();
+        //$this->Template->berufe = $objData->fetchAllAssoc();
     }
 }
