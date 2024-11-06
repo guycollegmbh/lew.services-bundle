@@ -12,6 +12,10 @@ use Contao\StringUtil;
 
 class ServicesModule extends ContaoModule
 {
+    /**
+     * Template
+     * @var string
+     */
     protected $strTemplate = 'mod_services';
 
     public function generate()
@@ -27,13 +31,16 @@ class ServicesModule extends ContaoModule
             return $template->parse();
         }
 
+        // For debugging
+        if (!$this->strTemplate) {
+            throw new \Exception('No template specified');
+        }
+
         return parent::generate();
     }
 
     protected function compile()
     {
         $this->Template->message = 'Hello World';
-        //$objData = $this->Database->prepare("SELECT * FROM tl_berufe WHERE showonstart = 1 ORDER BY titel")->execute();
-        //$this->Template->berufe = $objData->fetchAllAssoc();
     }
 }
