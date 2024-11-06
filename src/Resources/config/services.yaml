@@ -1,4 +1,4 @@
-# vendor/guycollegmbh/services-bundle/config/services.yaml
+# src/Resources/config/services.yaml
 services:
     _defaults:
         autowire: true
@@ -6,8 +6,8 @@ services:
         public: false
 
     guycollegmbh\ServicesBundle\:
-        resource: '../src/'
-        exclude: '../src/{DependencyInjection,Model,Resources}'
+        resource: '../../'    # Changed from '../src/' to '../../'
+        exclude: '../../{DependencyInjection,Model,Resources}'
 
     guycollegmbh\ServicesBundle\Module\ServicesModule:
         public: true
