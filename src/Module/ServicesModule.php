@@ -9,15 +9,15 @@ use Contao\BackendTemplate;
 use Contao\FrontendTemplate;
 use Contao\System;
 
-class ServicesModule extends Module
+class ServicesModule extends \Module
 {
     protected $strTemplate = 'mod_services';
 
     public function generate()
     {
         if (TL_MODE == 'BE') {
-            $template = new BackendTemplate('be_wildcard');
-            $template->wildcard = '### SKELETON MODUL ###';
+            $template = new \BackendTemplate('be_wildcard');
+            $template->wildcard =  '### '.utf8_strtoupper($GLOBALS['TL_LANG']['FMD']['customBerufeStartseite'][0]).' ###';
             $template->title = $this->headline;
             $template->id = $this->id;
             $template->link = $this->name;
@@ -31,15 +31,8 @@ class ServicesModule extends Module
 
     protected function compile()
     {
-        // Beispieldaten
-        $items = [
-            ['title' => 'Erster Eintrag', 'text' => 'Das ist der erste Text'],
-            ['title' => 'Zweiter Eintrag', 'text' => 'Das ist der zweite Text'],
-            ['title' => 'Dritter Eintrag', 'text' => 'Das ist der dritte Text'],
-        ];
-
-        $this->Template->items = $items;
-        $this->Template->headline = $this->headline;
-        $this->Template->cssID = $this->cssID;
+        $this->Template->message = 'Hello World';
+        $objData = $this->Database->prepare("SELECT * FROM tl_berufe WHERE showonstart = 1 ORDER BY titel")->execute();
+        $this->Template->berufe = $objData->fetchAllAssoc();
     }
 }
