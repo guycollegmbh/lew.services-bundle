@@ -4,11 +4,17 @@ declare(strict_types=1);
 
 namespace guycollegmbh\ServicesBundle\Module;
 
-use Contao\Module as ContaoModule;
 use Contao\BackendTemplate;
-use Contao\FrontendTemplate;
-use Contao\System;
+use Contao\Config;
+use Contao\CoreBundle\File\Metadata;
+use Contao\File;
+use Contao\FilesModel;
+use Contao\Model\Collection;
+use Contao\Module;
+use Contao\ModuleModel;
 use Contao\StringUtil;
+use Contao\System;
+use Symfony\Component\HttpFoundation\Request;
 
 class ServicesModule extends ContaoModule
 {
