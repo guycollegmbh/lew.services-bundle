@@ -18,7 +18,7 @@ class ServicesModule extends ContaoModule
     {
         if (System::getContainer()->get('contao.routing.scope_matcher')->isBackendRequest(System::getContainer()->get('request_stack')->getCurrentRequest())) {
             $template = new BackendTemplate('be_wildcard');
-            $template->wildcard = '### ROCKSOLID SLIDER ###';
+            $template->wildcard = '### LERNWERK ANGEBOTE ###';
             $template->title = $this->headline;
             $template->id = $this->id;
             $template->link = $this->name;

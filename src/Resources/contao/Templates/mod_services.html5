@@ -6,7 +6,7 @@
     <?php if ($this->headline): ?>
         <<?= $this->hl ?>><?= $this->headline ?></<?= $this->hl ?>>
     <?php endif; ?>
-
+    <?= $this->message; ?>
     <?php if ($this->items): ?>
         <div class="items">
             <?php foreach ($this->items as $item): ?>
