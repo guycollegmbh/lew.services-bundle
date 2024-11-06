@@ -1,0 +1,12 @@
+<!-- Save this as templates/mod_services.html5 -->
+<?php $this->extend('block_searchable'); ?>
+
+<?php $this->block('content'); ?>
+
+<div class="mod_services">
+  <?php if ($this->message): ?>
+    <p><?= $this->message ?></p>
+  <?php endif; ?>
+</div>
+
+<?php $this->endblock(); ?>
