@@ -114,8 +114,8 @@ $GLOBALS['TL_DCA']['tl_services'] = [
             'eval' => ['tl_class' => 'w50 clr', 'maxlength' => 255,'includeBlankOption' => true,],
             'sql' => ['type' => 'string', 'length' => 255, 'default' => '']
         ],
-        'wohnkanton' => [
-            'label' => &$GLOBALS['TL_LANG']['tl_services']['wohnkanton'],
+        'standort' => [
+            'label' => &$GLOBALS['TL_LANG']['tl_services']['standort'],
             'search' => true,
             'inputType' => 'text',
             'eval' => ['tl_class' => 'w50', 'maxlength' => 255],

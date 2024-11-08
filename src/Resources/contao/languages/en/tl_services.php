@@ -23,8 +23,8 @@ $GLOBALS['TL_LANG']['tl_services']['beschreibung'][1] = '';
 $GLOBALS['TL_LANG']['tl_services']['zuweisendestelle'][0] = 'Zuweisende Stelle';
 $GLOBALS['TL_LANG']['tl_services']['zuweisendestelle'][1] = '';
 
-$GLOBALS['TL_LANG']['tl_services']['wohnkanton'][0] = 'Wohnkanton';
-$GLOBALS['TL_LANG']['tl_services']['wohnkanton'][1] = '';
+$GLOBALS['TL_LANG']['tl_services']['standort'][0] = 'Standort';
+$GLOBALS['TL_LANG']['tl_services']['standort'][1] = '';
 
 $GLOBALS['TL_LANG']['tl_services']['zielgruppe'][0] = 'Zielgruppe';
 $GLOBALS['TL_LANG']['tl_services']['zielgruppe'][1] = '';
