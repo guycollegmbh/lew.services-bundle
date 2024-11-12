@@ -1,5 +1,6 @@
 <?php
 use Contao\FilesModel;
+use Contao\Controller;
 ?>
 
 <?php $this->extend('block_searchable'); ?>
@@ -13,8 +14,25 @@ use Contao\FilesModel;
       <a href="{{link_url::<?php echo $service['detailseite']; ?>}}">
           <div class="list-item-wrapper">
 
-          <?php $bgImgTmp= \FilesModel::findByUuid($service['seitenbild'])->path; ?>
-          <?php $bgImg = $this->getImage($bgImgTmp, 300, '', ''); ?>
+          <?php if (!empty($service['seitenbild'])): ?>
+              <?php
+              try {
+                  $fileModel = \Contao\FilesModel::findByUuid($service['seitenbild']);
+                  if ($fileModel) {
+                      $bgImgPath = $fileModel->path;
+                      $bgImg = $this->getImage($bgImgPath, 300, '', '');
+              ?>
+                  <div class="service-image">
+                      <img src="<?= $bgImg ?>" alt="<?= htmlspecialchars($service['titel'] ?? '') ?>">
+                  </div>
+              <?php 
+                  }
+              } catch (\Exception $e) {
+                  // Optionally log the error
+                  System::log('Error loading image: ' . $e->getMessage(), __METHOD__, TL_ERROR);
+              }
+              ?>
+          <?php endif; ?>
 
               <p>titel: <?php if ($service['titel']): echo $service['titel']; endif ?></p>
               <p>marketingtitel: <?php if ($service['marketingtitel']): echo $service['marketingtitel']; endif ?></p>
