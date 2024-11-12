@@ -6,14 +6,25 @@
 <div class="mod_services">
 
   <?php foreach ($this->services as $service): ?>
-      <div class="col-lg-3 col-md-6">
-          <a href="{{link_url::7}}<?php echo $beruf['alias']; ?>/" class="box-item box-berufe berufe-img" style="background: url('<?php echo $bgImg; ?>')">
-              <div class="box-item-text-wrapper">
-                  <p><?php if ($service['titel']): echo $service['titel']; endif ?></p>
-                  <span class="box-arrow"></span>
-              </div>
-          </a>
-      </div>
+    <?php if ($service['titel']): echo $service['titel']; endif ?>
+    <?php if ($service['marketingtitel']): echo $service['marketingtitel']; endif ?>
+    <?php if ($service['beschreibung']): echo $service['beschreibung']; endif ?>
+    <?php if ($service['seitenbild']): echo $service['seitenbild']; endif ?>
+    <?php if ($service['zuweisendestelle']): echo $service['zuweisendestelle']; endif ?>
+    <?php if ($service['standort']): echo $service['standort']; endif ?>
+    <?php if ($service['zielgruppe']): echo $service['zielgruppe']; endif ?>
+    <?php if ($service['detailseite']): echo $service['detailseite']; endif ?>
+    <?php if ($service['linkueberschrift']): echo $service['linkueberschrift']; endif ?>
+    <?php if ($service['links']): echo $service['links']; endif ?>
+    <?php if ($service['published']): echo $service['published']; endif ?>
+
+    
+        <a href="{{link_url::7}}<?php echo $beruf['alias']; ?>/" class="box-item box-berufe berufe-img" style="background: url('<?php echo $bgImg; ?>')">
+            <div class="box-item-text-wrapper">
+                <p><?php if ($service['titel']): echo $service['titel']; endif ?></p>
+                <span class="box-arrow"></span>
+            </div>
+        </a>
   <?php endforeach; ?>  
 
   <?php if ($this->message): ?>
