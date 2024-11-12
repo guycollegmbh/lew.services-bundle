@@ -1,4 +1,7 @@
-<!-- Save this as templates/mod_services.html5 -->
+<?php
+use Contao\FilesModel;
+?>
+
 <?php $this->extend('block_searchable'); ?>
 
 <?php $this->block('content'); ?>
