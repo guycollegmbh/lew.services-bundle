@@ -1,6 +1,10 @@
 <?php
 use Contao\FilesModel;
 use Contao\Controller;
+use Doctrine\DBAL\Connection;
+
+// Über Constructor Injection
+private Connection $connection;
 ?>
 
 <?php $this->extend('block_searchable'); ?>
@@ -14,12 +18,17 @@ use Contao\Controller;
       <a href="{{link_url::<?php echo $service['detailseite']; ?>}}">
           <div class="list-item-wrapper">
 
-          <?php $objFile = FilesModel::findByUuid($service['seitenbild']);
-                  if ($objFile !== null) {
-                      $imagePath = $objFile->path;
-                      echo '<img class="team-image" src="'.$imagePath.'" />';
-                      //echo $imagePath;
-                  }?>
+            <?php $objFile = FilesModel::findByUuid($service['seitenbild']);
+            if ($objFile !== null) {
+                $imagePath = $objFile->path;
+                echo '<img class="seitenbild" src="'.$imagePath.'" />';
+            }?>
+
+            <?php
+
+              $resultZuweisendestelle = $this->connection->executeQuery('SELECT * FROM tl_zuweisendestellen WHERE id=?', $service['zuweisendestelle'])->fetchAllAssociative();
+              echo '<h1>'.$resultZuweisendestelle->zuweisendestelle.'</h1>';
+              ?>
 
               <p>titel: <?php if ($service['titel']): echo $service['titel']; endif ?></p>
               <p>marketingtitel: <?php if ($service['marketingtitel']): echo $service['marketingtitel']; endif ?></p>
@@ -46,3 +55,7 @@ use Contao\Controller;
 </div>
 
 <?php $this->endblock(); ?>
+
+
+
+
