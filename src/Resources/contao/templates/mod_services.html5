@@ -16,59 +16,58 @@ use Contao\System;
 
   <?php foreach ($this->services as $service): ?>
     <?php if ($service['published'] == 1): ?>
-      <a href="{{link_url::<?php echo $service['detailseite']; ?>}}">
-          <div class="list-item-wrapper">
+      <div class="list-item-wrapper">
 
-            <p>Titel: <?php if ($service['titel']): echo $service['titel']; endif ?></p>
-            <p>Marketingtitel: <?php if ($service['marketingtitel']): echo $service['marketingtitel']; endif ?></p>
-            <p>Beschreibung: <?php if ($service['beschreibung']): echo $service['beschreibung']; endif ?></p>
-            <p>Standort: <?php if ($service['standort']): echo $service['standort']; endif ?></p>
+        <p>Titel: <?php if ($service['titel']): echo $service['titel']; endif ?></p>
+        <p>Marketingtitel: <?php if ($service['marketingtitel']): echo $service['marketingtitel']; endif ?></p>
+        <p>Beschreibung: <?php if ($service['beschreibung']): echo $service['beschreibung']; endif ?></p>
+        <p>Standort: <?php if ($service['standort']): echo $service['standort']; endif ?></p>
 
-            <?php $objFile = FilesModel::findByUuid($service['seitenbild']);
-            if ($objFile !== null) {
-                $imagePath = $objFile->path;
-                echo '<img class="seitenbild" src="'.$imagePath.'" />';
-            }?>
+        <?php $objFile = FilesModel::findByUuid($service['seitenbild']);
+        if ($objFile !== null) {
+            $imagePath = $objFile->path;
+            echo '<img class="seitenbild" src="'.$imagePath.'" />';
+        }?>
 
-            <?php if (!empty($service['zuweisendestelle'])) {
-              $resultZuweisendestelle = $connection->executeQuery('SELECT * FROM tl_zuweisendestellen WHERE id=?',[$service['zuweisendestelle']],[\PDO::PARAM_INT])->fetchAssociative();
-              echo '<p>Zuweisende Stelle: ' . htmlspecialchars($resultZuweisendestelle['zuweisendestelle']) . '</p>';
-            }?>
+        <?php if (!empty($service['zuweisendestelle'])) {
+          $resultZuweisendestelle = $connection->executeQuery('SELECT * FROM tl_zuweisendestellen WHERE id=?',[$service['zuweisendestelle']],[\PDO::PARAM_INT])->fetchAssociative();
+          echo '<p>Zuweisende Stelle: ' . htmlspecialchars($resultZuweisendestelle['zuweisendestelle']) . '</p>';
+        }?>
 
-            <?php if (!empty($service['zielgruppe'])) {
-              $resultZielgruppe = $connection->executeQuery('SELECT * FROM tl_zielgruppen WHERE id=?',[$service['zielgruppe']],[\PDO::PARAM_INT])->fetchAssociative();
-              echo '<p>Zielgruppe: ' . htmlspecialchars($resultZielgruppe['zielgruppe']) . '</p>';
-            }?>
-    
-              
-            <?php if (!empty($service['links'])): ?>
-              <div class="service-links">
-                  <?php
-                  $links = @unserialize($service['links']);
-                  if ($links && is_array($links)) {
-                      foreach ($links as $link) {
-                          if (is_array($link) && !empty($link['linktext'])) {
-                              // Nur Links mit URL ausgeben
-                              if (!empty($link['linkurl'])) {
-                                  echo sprintf(
-                                      '<a href="{{link_url::%s}}" title="%s">%s</a>',
-                                      $link['linkurl'],
-                                      htmlspecialchars($link['linktitel']),
-                                      htmlspecialchars($link['linktext'])
-                                  );
-                              } else {
-                                  // Wenn keine URL vorhanden ist, nur den Text ausgeben
-                                  echo htmlspecialchars($link['linktext']);
-                              }
+        <?php if (!empty($service['zielgruppe'])) {
+          $resultZielgruppe = $connection->executeQuery('SELECT * FROM tl_zielgruppen WHERE id=?',[$service['zielgruppe']],[\PDO::PARAM_INT])->fetchAssociative();
+          echo '<p>Zielgruppe: ' . htmlspecialchars($resultZielgruppe['zielgruppe']) . '</p>';
+        }?>
+
+        <a href="{{link_url::<?php echo $service['detailseite']; ?>}}">Detailseite</a>
+          
+        <?php if (!empty($service['links'])): ?>
+          <div class="service-links">
+              <?php
+              $links = @unserialize($service['links']);
+              if ($links && is_array($links)) {
+                  foreach ($links as $link) {
+                      if (is_array($link) && !empty($link['linktext'])) {
+                          // Nur Links mit URL ausgeben
+                          if (!empty($link['linkurl'])) {
+                              echo sprintf(
+                                  '<a href="{{link_url::%s}}" title="%s">%s</a>',
+                                  $link['linkurl'],
+                                  htmlspecialchars($link['linktitel']),
+                                  htmlspecialchars($link['linktext'])
+                              );
+                          } else {
+                              // Wenn keine URL vorhanden ist, nur den Text ausgeben
+                              echo htmlspecialchars($link['linktext']);
                           }
                       }
                   }
-                  ?>
-              </div>
-          <?php endif; ?>
-
+              }
+              ?>
           </div>
-      </a>
+      <?php endif; ?>
+      </div>
+      
       <!--<?php $this->dumpTemplateVars();  ?>-->
     <?php endif; ?>
   <?php endforeach; ?>  
