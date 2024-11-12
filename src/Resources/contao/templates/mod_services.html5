@@ -39,13 +39,33 @@ use Contao\System;
               $resultZielgruppe = $connection->executeQuery('SELECT * FROM tl_zielgruppen WHERE id=?',[$service['zielgruppe']],[\PDO::PARAM_INT])->fetchAssociative();
               echo '<p>Zielgruppe: ' . htmlspecialchars($resultZielgruppe['zielgruppe']) . '</p>';
             }?>
-
-
-
+    
               
-              
-              <p>linkueberschrift: <?php if ($service['linkueberschrift']): echo $service['linkueberschrift']; endif ?></p>
-              <p>links: <?php if ($service['links']): echo $service['links']; endif ?></p>
+            <?php if (!empty($service['links'])): ?>
+              <div class="service-links">
+                  <?php
+                  $links = @unserialize($service['links']);
+                  if ($links && is_array($links)) {
+                      foreach ($links as $link) {
+                          if (is_array($link) && !empty($link['linktext'])) {
+                              // Nur Links mit URL ausgeben
+                              if (!empty($link['linkurl'])) {
+                                  echo sprintf(
+                                      '<a href="{{link_url::%s}}" title="%s">%s</a>',
+                                      $link['linkurl'],
+                                      htmlspecialchars($link['linktitel']),
+                                      htmlspecialchars($link['linktext'])
+                                  );
+                              } else {
+                                  // Wenn keine URL vorhanden ist, nur den Text ausgeben
+                                  echo htmlspecialchars($link['linktext']);
+                              }
+                          }
+                      }
+                  }
+                  ?>
+              </div>
+          <?php endif; ?>
 
           </div>
       </a>
