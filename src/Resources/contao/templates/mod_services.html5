@@ -6,30 +6,37 @@
 <div class="mod_services">
 
   <?php foreach ($this->services as $service): ?>
-    <p>titel: <?php if ($service['titel']): echo $service['titel']; endif ?></p>
-    <p>marketingtitel: <?php if ($service['marketingtitel']): echo $service['marketingtitel']; endif ?></p>
-    <p>beschreibung: <?php if ($service['beschreibung']): echo $service['beschreibung']; endif ?></p>
-    <p>seitenbild: <?php if ($service['seitenbild']): echo $service['seitenbild']; endif ?></p>
-    <p>zuweisendestelle: <?php if ($service['zuweisendestelle']): echo $service['zuweisendestelle']; endif ?></p>
-    <p>standort: <?php if ($service['standort']): echo $service['standort']; endif ?></p>
-    <p>zielgruppe: <?php if ($service['zielgruppe']): echo $service['zielgruppe']; endif ?></p>
-    <p>detailseite: <?php if ($service['detailseite']): echo $service['detailseite']; endif ?></p>
-    <p>linkueberschrift: <?php if ($service['linkueberschrift']): echo $service['linkueberschrift']; endif ?></p>
-    <p>links: <?php if ($service['links']): echo $service['links']; endif ?></p>
-    <p>published: <?php if ($service['published']): echo $service['published']; endif ?></p>
+    <?php if ($service['published'] == 1): ?>
+      <a href="{{link_url::<?php echo $service['detailseite']; ?>}}">
+          <div class="list-item-wrapper">
+              <p><?php if ($service['titel']): echo $service['titel']; endif ?></p>
 
 
-        <a href="{{link_url::7}}<?php echo $beruf['alias']; ?>/" class="box-item box-berufe berufe-img" style="background: url('<?php echo $bgImg; ?>')">
-            <div class="box-item-text-wrapper">
-                <p><?php if ($service['titel']): echo $service['titel']; endif ?></p>
-                <span class="box-arrow"></span>
-            </div>
-        </a>
+
+              <p>titel: <?php if ($service['titel']): echo $service['titel']; endif ?></p>
+              <p>marketingtitel: <?php if ($service['marketingtitel']): echo $service['marketingtitel']; endif ?></p>
+              <p>beschreibung: <?php if ($service['beschreibung']): echo $service['beschreibung']; endif ?></p>
+              <p>seitenbild: <?php if ($service['seitenbild']): echo $service['seitenbild']; endif ?></p>
+              <p>zuweisendestelle: <?php if ($service['zuweisendestelle']): echo $service['zuweisendestelle']; endif ?></p>
+              <p>standort: <?php if ($service['standort']): echo $service['standort']; endif ?></p>
+              <p>zielgruppe: <?php if ($service['zielgruppe']): echo $service['zielgruppe']; endif ?></p>
+              <p>detailseite: <?php if ($service['detailseite']): echo $service['detailseite']; endif ?></p>
+              <p>linkueberschrift: <?php if ($service['linkueberschrift']): echo $service['linkueberschrift']; endif ?></p>
+              <p>links: <?php if ($service['links']): echo $service['links']; endif ?></p>
+              <p>published: <?php if ($service['published']): echo $service['published']; endif ?></p>
+
+
+
+
+          </div>
+      </a>
+    <?php endif; ?>
   <?php endforeach; ?>  
 
-  <?php if ($this->message): ?>
+  <!--<?php if ($this->message): ?>
     <p><?= $this->message ?></p>
-  <?php endif; ?>
+  <?php endif; ?>-->
+
 </div>
 
 <?php $this->endblock(); ?>
