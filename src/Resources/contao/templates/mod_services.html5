@@ -1,10 +1,7 @@
 <?php
 use Contao\FilesModel;
 use Contao\Controller;
-use Doctrine\DBAL\Connection;
-
-// Über Constructor Injection
-private Connection $connection;
+use Contao\System;
 ?>
 
 <?php $this->extend('block_searchable'); ?>
@@ -12,6 +9,10 @@ private Connection $connection;
 <?php $this->block('content'); ?>
 
 <div class="mod_services">
+  <?php 
+    // Get database connection from container
+    $connection = System::getContainer()->get('database_connection');
+  ?>
 
   <?php foreach ($this->services as $service): ?>
     <?php if ($service['published'] == 1): ?>
@@ -26,9 +27,25 @@ private Connection $connection;
 
             <?php
 
-              $resultZuweisendestelle = $this->connection->executeQuery('SELECT * FROM tl_zuweisendestellen WHERE id=?', $service['zuweisendestelle'])->fetchAllAssociative();
-              echo '<h1>'.$resultZuweisendestelle->zuweisendestelle.'</h1>';
-              ?>
+              // Get Zuweisendestelle data
+              if (!empty($service['zuweisendestelle'])) {
+                try {
+                    $resultZuweisendestelle = $connection
+                        ->executeQuery(
+                            'SELECT * FROM tl_zuweisendestellen WHERE id=?',
+                            [$service['zuweisendestelle']],
+                            [\PDO::PARAM_INT]
+                        )
+                        ->fetchAssociative();
+                        
+                    if ($resultZuweisendestelle) {
+                        echo '<h1>' . htmlspecialchars($resultZuweisendestelle['zuweisendestelle']) . '</h1>';
+                    }
+                } catch (\Exception $e) {
+                    System::log('Error fetching zuweisendestelle: ' . $e->getMessage(), __METHOD__, TL_ERROR);
+                }
+            }
+            ?>
 
               <p>titel: <?php if ($service['titel']): echo $service['titel']; endif ?></p>
               <p>marketingtitel: <?php if ($service['marketingtitel']): echo $service['marketingtitel']; endif ?></p>
