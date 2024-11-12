@@ -9,7 +9,7 @@
       <div class="col-lg-3 col-md-6">
           <a href="{{link_url::7}}<?php echo $beruf['alias']; ?>/" class="box-item box-berufe berufe-img" style="background: url('<?php echo $bgImg; ?>')">
               <div class="box-item-text-wrapper">
-                  <p><?php if ($service['titel']): echo $service['service']; endif ?></p>
+                  <p><?php if ($service['titel']): echo $service['titel']; endif ?></p>
                   <span class="box-arrow"></span>
               </div>
           </a>
