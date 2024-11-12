@@ -47,25 +47,23 @@ use Contao\System;
               $links = @unserialize($service['links']);
               if ($links && is_array($links)) {
                   foreach ($links as $link) {
-                      if (is_array($link) && !empty($link['linktext'])) {
-                          // Nur Links mit URL ausgeben
-                          if (!empty($link['linkurl'])) {
-                              echo sprintf(
-                                  '<a href="{{link_url::%s}}" title="%s">%s</a>',
-                                  $link['linkurl'],
-                                  htmlspecialchars($link['linktitel']),
-                                  htmlspecialchars($link['linktext'])
-                              );
-                          } else {
-                              // Wenn keine URL vorhanden ist, nur den Text ausgeben
-                              echo htmlspecialchars($link['linktext']);
-                          }
+                      if (is_array($link) && 
+                          isset($link['linktext']) && 
+                          isset($link['linktitel']) && 
+                          isset($link['linkurl'])) {
+                          echo sprintf(
+                              '<a href="{{link_url::%d}}" title="%s">%s</a>',
+                              (int)$link['linkurl'],
+                              htmlspecialchars($link['linktitel']),
+                              htmlspecialchars($link['linktext'])
+                          );
                       }
                   }
               }
               ?>
           </div>
-      <?php endif; ?>
+        <?php endif; ?>
+
       </div>
       
       <!--<?php $this->dumpTemplateVars();  ?>-->
