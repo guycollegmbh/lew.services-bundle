@@ -1,5 +1,4 @@
 <?php
-// Correct namespace import for FilesModel
 use Contao\FilesModel;
 use Contao\Controller;
 ?>
@@ -9,88 +8,41 @@ use Contao\Controller;
 <?php $this->block('content'); ?>
 
 <div class="mod_services">
-    <?php if (!empty($this->services)): ?>
-        <div class="services-grid">
-            <?php foreach ($this->services as $service): ?>
-                <?php if (!empty($service['published'])): ?>
-                    <a href="{{link_url::<?= $service['detailseite'] ?? '' ?>}}" class="service-card">
-                        <div class="service-item">
-                            <?php if (!empty($service['seitenbild'])): ?>
-                                <?php
-                                try {
-                                    $fileModel = \Contao\FilesModel::findByUuid($service['seitenbild']);
-                                    if ($fileModel) {
-                                        $bgImgPath = $fileModel->path;
-                                        $bgImg = $this->getImage($bgImgPath, 300, '', '');
-                                ?>
-                                    <div class="service-image">
-                                        <img src="<?= $bgImg ?>" alt="<?= htmlspecialchars($service['titel'] ?? '') ?>">
-                                    </div>
-                                <?php 
-                                    }
-                                } catch (\Exception $e) {
-                                    // Optionally log the error
-                                    System::log('Error loading image: ' . $e->getMessage(), __METHOD__, TL_ERROR);
-                                }
-                                ?>
-                            <?php endif; ?>
 
-                            <div class="service-content">
-                                <?php if (!empty($service['titel'])): ?>
-                                    <h2 class="service-title"><?= htmlspecialchars($service['titel']) ?></h2>
-                                <?php endif; ?>
+  <?php foreach ($this->services as $service): ?>
+    <?php if ($service['published'] == 1): ?>
+      <a href="{{link_url::<?php echo $service['detailseite']; ?>}}">
+          <div class="list-item-wrapper">
 
-                                <?php if (!empty($service['marketingtitel'])): ?>
-                                    <h3 class="service-marketing-title"><?= htmlspecialchars($service['marketingtitel']) ?></h3>
-                                <?php endif; ?>
+          <?php $objFile = FilesModel::findByUuid($service['seitenbild']);
+                  if ($objFile !== null) {
+                      $imagePath = $objFile->path;
+                      echo '<img class="team-image" src="'.$imagePath.'" />';
+                      //echo $imagePath;
+                  }?>
 
-                                <?php if (!empty($service['beschreibung'])): ?>
-                                    <div class="service-description">
-                                        <?= $service['beschreibung'] ?>
-                                    </div>
-                                <?php endif; ?>
+              <p>titel: <?php if ($service['titel']): echo $service['titel']; endif ?></p>
+              <p>marketingtitel: <?php if ($service['marketingtitel']): echo $service['marketingtitel']; endif ?></p>
+              <p>beschreibung: <?php if ($service['beschreibung']): echo $service['beschreibung']; endif ?></p>
+              <p>seitenbild: <?php if ($service['seitenbild']): echo $service['seitenbild']; endif ?></p>
+              <p>zuweisendestelle: <?php if ($service['zuweisendestelle']): echo $service['zuweisendestelle']; endif ?></p>
+              <p>standort: <?php if ($service['standort']): echo $service['standort']; endif ?></p>
+              <p>zielgruppe: <?php if ($service['zielgruppe']): echo $service['zielgruppe']; endif ?></p>
+              <p>detailseite: <?php if ($service['detailseite']): echo $service['detailseite']; endif ?></p>
+              <p>linkueberschrift: <?php if ($service['linkueberschrift']): echo $service['linkueberschrift']; endif ?></p>
+              <p>links: <?php if ($service['links']): echo $service['links']; endif ?></p>
+              <p>published: <?php if ($service['published']): echo $service['published']; endif ?></p>
 
-                                <div class="service-details">
-                                    <?php if (!empty($service['standort'])): ?>
-                                        <p class="service-location">
-                                            <strong>Standort:</strong> <?= htmlspecialchars($service['standort']) ?>
-                                        </p>
-                                    <?php endif; ?>
-
-                                    <?php if (!empty($service['zielgruppe'])): ?>
-                                        <p class="service-target-group">
-                                            <strong>Zielgruppe:</strong> <?= htmlspecialchars($service['zielgruppe']) ?>
-                                        </p>
-                                    <?php endif; ?>
-
-                                    <?php if (!empty($service['zuweisendestelle'])): ?>
-                                        <p class="service-referral">
-                                            <strong>Zuweisende Stelle:</strong> <?= htmlspecialchars($service['zuweisendestelle']) ?>
-                                        </p>
-                                    <?php endif; ?>
-                                </div>
-
-                                <?php if (!empty($service['links'])): ?>
-                                    <div class="service-links">
-                                        <?php if (!empty($service['linkueberschrift'])): ?>
-                                            <h4><?= htmlspecialchars($service['linkueberschrift']) ?></h4>
-                                        <?php endif; ?>
-                                        <?= $service['links'] ?>
-                                    </div>
-                                <?php endif; ?>
-                            </div>
-                        </div>
-                    </a>
-                <?php endif; ?>
-            <?php endforeach; ?>
-        </div>
-    <?php else: ?>
-        <p class="no-services">Keine Services verfügbar.</p>
+          </div>
+      </a>
+      <?php $this->dumpTemplateVars();  ?>
     <?php endif; ?>
+  <?php endforeach; ?>  
 
-    <?php if (!empty($this->message)): ?>
-        <p class="message"><?= htmlspecialchars($this->message) ?></p>
-    <?php endif; ?>
+  <!--<?php if ($this->message): ?>
+    <p><?= $this->message ?></p>
+  <?php endif; ?>-->
+
 </div>
 
 <?php $this->endblock(); ?>
