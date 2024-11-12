@@ -9,9 +9,6 @@
     <?php if ($service['published'] == 1): ?>
       <a href="{{link_url::<?php echo $service['detailseite']; ?>}}">
           <div class="list-item-wrapper">
-              <p><?php if ($service['titel']): echo $service['titel']; endif ?></p>
-
-
 
               <p>titel: <?php if ($service['titel']): echo $service['titel']; endif ?></p>
               <p>marketingtitel: <?php if ($service['marketingtitel']): echo $service['marketingtitel']; endif ?></p>
@@ -25,11 +22,9 @@
               <p>links: <?php if ($service['links']): echo $service['links']; endif ?></p>
               <p>published: <?php if ($service['published']): echo $service['published']; endif ?></p>
 
-
-
-
           </div>
       </a>
+      <?php $this->showTemplateVars(); ?>
     <?php endif; ?>
   <?php endforeach; ?>  
 
