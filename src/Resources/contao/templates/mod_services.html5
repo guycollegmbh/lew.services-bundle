@@ -24,7 +24,7 @@
 
           </div>
       </a>
-      <?php $this->showTemplateVars(); ?>
+      <?php $this->dumpTemplateVars();  ?>
     <?php endif; ?>
   <?php endforeach; ?>  
 
