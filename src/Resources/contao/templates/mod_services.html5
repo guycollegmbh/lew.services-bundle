@@ -6,19 +6,19 @@
 <div class="mod_services">
 
   <?php foreach ($this->services as $service): ?>
-    <?php if ($service['titel']): echo $service['titel']; endif ?>
-    <?php if ($service['marketingtitel']): echo $service['marketingtitel']; endif ?>
-    <?php if ($service['beschreibung']): echo $service['beschreibung']; endif ?>
-    <?php if ($service['seitenbild']): echo $service['seitenbild']; endif ?>
-    <?php if ($service['zuweisendestelle']): echo $service['zuweisendestelle']; endif ?>
-    <?php if ($service['standort']): echo $service['standort']; endif ?>
-    <?php if ($service['zielgruppe']): echo $service['zielgruppe']; endif ?>
-    <?php if ($service['detailseite']): echo $service['detailseite']; endif ?>
-    <?php if ($service['linkueberschrift']): echo $service['linkueberschrift']; endif ?>
-    <?php if ($service['links']): echo $service['links']; endif ?>
-    <?php if ($service['published']): echo $service['published']; endif ?>
+    <p><?php if ($service['titel']): echo $service['titel']; endif ?></p>
+    <p><?php if ($service['marketingtitel']): echo $service['marketingtitel']; endif ?></p>
+    <p><?php if ($service['beschreibung']): echo $service['beschreibung']; endif ?></p>
+    <p><?php if ($service['seitenbild']): echo $service['seitenbild']; endif ?></p>
+    <p><?php if ($service['zuweisendestelle']): echo $service['zuweisendestelle']; endif ?></p>
+    <p><?php if ($service['standort']): echo $service['standort']; endif ?></p>
+    <p><?php if ($service['zielgruppe']): echo $service['zielgruppe']; endif ?></p>
+    <p><?php if ($service['detailseite']): echo $service['detailseite']; endif ?></p>
+    <p><?php if ($service['linkueberschrift']): echo $service['linkueberschrift']; endif ?></p>
+    <p><?php if ($service['links']): echo $service['links']; endif ?></p>
+    <p><?php if ($service['published']): echo $service['published']; endif ?></p>
 
-    
+
         <a href="{{link_url::7}}<?php echo $beruf['alias']; ?>/" class="box-item box-berufe berufe-img" style="background: url('<?php echo $bgImg; ?>')">
             <div class="box-item-text-wrapper">
                 <p><?php if ($service['titel']): echo $service['titel']; endif ?></p>
