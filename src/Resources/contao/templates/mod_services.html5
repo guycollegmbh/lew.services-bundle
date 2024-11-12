@@ -19,49 +19,37 @@ use Contao\System;
       <a href="{{link_url::<?php echo $service['detailseite']; ?>}}">
           <div class="list-item-wrapper">
 
+            <p>Titel: <?php if ($service['titel']): echo $service['titel']; endif ?></p>
+            <p>Marketingtitel: <?php if ($service['marketingtitel']): echo $service['marketingtitel']; endif ?></p>
+            <p>Beschreibung: <?php if ($service['beschreibung']): echo $service['beschreibung']; endif ?></p>
+            <p>Standort: <?php if ($service['standort']): echo $service['standort']; endif ?></p>
+
             <?php $objFile = FilesModel::findByUuid($service['seitenbild']);
             if ($objFile !== null) {
                 $imagePath = $objFile->path;
                 echo '<img class="seitenbild" src="'.$imagePath.'" />';
             }?>
 
-            <?php
+            <?php if (!empty($service['zuweisendestelle'])) {
+              $resultZuweisendestelle = $connection->executeQuery('SELECT * FROM tl_zuweisendestellen WHERE id=?',[$service['zuweisendestelle']],[\PDO::PARAM_INT])->fetchAssociative();
+              echo '<p>Zuweisende Stelle: ' . htmlspecialchars($resultZuweisendestelle['zuweisendestelle']) . '</p>';
+            }?>
 
-              // Get Zuweisendestelle data
-              if (!empty($service['zuweisendestelle'])) {
-                try {
-                    $resultZuweisendestelle = $connection
-                        ->executeQuery(
-                            'SELECT * FROM tl_zuweisendestellen WHERE id=?',
-                            [$service['zuweisendestelle']],
-                            [\PDO::PARAM_INT]
-                        )
-                        ->fetchAssociative();
-                        
-                    if ($resultZuweisendestelle) {
-                        echo '<h1>' . htmlspecialchars($resultZuweisendestelle['zuweisendestelle']) . '</h1>';
-                    }
-                } catch (\Exception $e) {
-                    System::log('Error fetching zuweisendestelle: ' . $e->getMessage(), __METHOD__, TL_ERROR);
-                }
-            }
-            ?>
+            <?php if (!empty($service['zielgruppe'])) {
+              $resultZielgruppe = $connection->executeQuery('SELECT * FROM tl_zielgruppen WHERE id=?',[$service['zielgruppe']],[\PDO::PARAM_INT])->fetchAssociative();
+              echo '<p>Zielgruppe: ' . htmlspecialchars($resultZielgruppe['zielgruppe']) . '</p>';
+            }?>
 
-              <p>titel: <?php if ($service['titel']): echo $service['titel']; endif ?></p>
-              <p>marketingtitel: <?php if ($service['marketingtitel']): echo $service['marketingtitel']; endif ?></p>
-              <p>beschreibung: <?php if ($service['beschreibung']): echo $service['beschreibung']; endif ?></p>
-              <p>seitenbild: <?php if ($service['seitenbild']): echo $service['seitenbild']; endif ?></p>
-              <p>zuweisendestelle: <?php if ($service['zuweisendestelle']): echo $service['zuweisendestelle']; endif ?></p>
-              <p>standort: <?php if ($service['standort']): echo $service['standort']; endif ?></p>
-              <p>zielgruppe: <?php if ($service['zielgruppe']): echo $service['zielgruppe']; endif ?></p>
-              <p>detailseite: <?php if ($service['detailseite']): echo $service['detailseite']; endif ?></p>
+
+
+              
+              
               <p>linkueberschrift: <?php if ($service['linkueberschrift']): echo $service['linkueberschrift']; endif ?></p>
               <p>links: <?php if ($service['links']): echo $service['links']; endif ?></p>
-              <p>published: <?php if ($service['published']): echo $service['published']; endif ?></p>
 
           </div>
       </a>
-      <?php $this->dumpTemplateVars();  ?>
+      <!--<?php $this->dumpTemplateVars();  ?>-->
     <?php endif; ?>
   <?php endforeach; ?>  
 
