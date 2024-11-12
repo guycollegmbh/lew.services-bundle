@@ -8,76 +8,85 @@ use Contao\System;
 
 <?php $this->block('content'); ?>
 
-<div class="mod_services">
-  <?php 
-    // Get database connection from container
-    $connection = System::getContainer()->get('database_connection');
-  ?>
+  <div class="mod_services">
+    <?php 
+      // Get database connection from container
+      $connection = System::getContainer()->get('database_connection');
+    ?>
 
-  <?php foreach ($this->services as $service): ?>
-    <?php if ($service['published'] == 1): ?>
-      <div class="list-item-wrapper">
+    <?php foreach ($this->services as $service): ?>
+      <?php if ($service['published'] == 1): ?>
+        <div class="list-item-wrapper">
 
-        <p>Titel: <?php if ($service['titel']): echo $service['titel']; endif ?></p>
-        <p>Marketingtitel: <?php if ($service['marketingtitel']): echo $service['marketingtitel']; endif ?></p>
-        <p>Beschreibung: <?php if ($service['beschreibung']): echo $service['beschreibung']; endif ?></p>
-        <p>Standort: <?php if ($service['standort']): echo $service['standort']; endif ?></p>
+          <?php if (!empty($service['titel'])): ?>
+              <p class="titel">
+                  <strong>Titel:</strong> <?= htmlspecialchars($service['titel']) ?>
+              </p>
+          <?php endif; ?>
 
-        <?php $objFile = FilesModel::findByUuid($service['seitenbild']);
-        if ($objFile !== null) {
-            $imagePath = $objFile->path;
-            echo '<img class="seitenbild" src="'.$imagePath.'" />';
-        }?>
+          <?php if (!empty($service['marketingtitel'])): ?>
+              <p class="marketingtitel">
+                  <strong>Marketingtitel:</strong> <?= htmlspecialchars($service['marketingtitel']) ?>
+              </p>
+          <?php endif; ?>
 
-        <?php if (!empty($service['zuweisendestelle'])) {
-          $resultZuweisendestelle = $connection->executeQuery('SELECT * FROM tl_zuweisendestellen WHERE id=?',[$service['zuweisendestelle']],[\PDO::PARAM_INT])->fetchAssociative();
-          echo '<p>Zuweisende Stelle: ' . htmlspecialchars($resultZuweisendestelle['zuweisendestelle']) . '</p>';
-        }?>
+          <?php if (!empty($service['beschreibung'])): ?>
+              <div class="beschreibung">
+                  <strong>Beschreibung:</strong> <?= $service['beschreibung'] ?>
+              </div>
+          <?php endif; ?>
 
-        <?php if (!empty($service['zielgruppe'])) {
-          $resultZielgruppe = $connection->executeQuery('SELECT * FROM tl_zielgruppen WHERE id=?',[$service['zielgruppe']],[\PDO::PARAM_INT])->fetchAssociative();
-          echo '<p>Zielgruppe: ' . htmlspecialchars($resultZielgruppe['zielgruppe']) . '</p>';
-        }?>
+          <?php if (!empty($service['standort'])): ?>
+              <p class="standort">
+                  <strong>Standort:</strong> <?= htmlspecialchars($service['standort']) ?>
+              </p>
+          <?php endif; ?>
 
-        <a href="{{link_url::<?php echo $service['detailseite']; ?>}}">Detailseite</a>
-          
-        <?php if (!empty($service['links'])): ?>
-          <div class="service-links">
-              <?php
-              $links = @unserialize($service['links']);
-              if ($links && is_array($links)) {
-                  foreach ($links as $link) {
-                      if (is_array($link) && 
-                          isset($link['linktext']) && 
-                          isset($link['linktitel']) && 
-                          isset($link['linkurl'])) {
-                          echo sprintf(
-                              '<a href="{{link_url::%d}}" title="%s">%s</a>',
-                              (int)$link['linkurl'],
-                              htmlspecialchars($link['linktitel']),
-                              htmlspecialchars($link['linktext'])
-                          );
-                      }
-                  }
-              }
-              ?>
-          </div>
-        <?php endif; ?>
+          <?php $objFile = FilesModel::findByUuid($service['seitenbild']);
+          if ($objFile !== null) {
+              $imagePath = $objFile->path;
+              echo '<img class="seitenbild" src="'.$imagePath.'" />';
+          }?>
 
-      </div>
-      
-      <!--<?php $this->dumpTemplateVars();  ?>-->
-    <?php endif; ?>
-  <?php endforeach; ?>  
+          <?php if (!empty($service['zuweisendestelle'])) {
+            $resultZuweisendestelle = $connection->executeQuery('SELECT * FROM tl_zuweisendestellen WHERE id=?',[$service['zuweisendestelle']],[\PDO::PARAM_INT])->fetchAssociative();
+            echo '<p>Zuweisende Stelle: ' . htmlspecialchars($resultZuweisendestelle['zuweisendestelle']) . '</p>';
+          }?>
 
-  <!--<?php if ($this->message): ?>
-    <p><?= $this->message ?></p>
-  <?php endif; ?>-->
+          <?php if (!empty($service['zielgruppe'])) {
+            $resultZielgruppe = $connection->executeQuery('SELECT * FROM tl_zielgruppen WHERE id=?',[$service['zielgruppe']],[\PDO::PARAM_INT])->fetchAssociative();
+            echo '<p>Zielgruppe: ' . htmlspecialchars($resultZielgruppe['zielgruppe']) . '</p>';
+          }?>
 
-</div>
+          <a href="{{link_url::<?php echo $service['detailseite']; ?>}}">Detailseite</a>
+            
+          <?php if (!empty($service['links'])): ?>
+            <div class="service-links">
+                <?php
+                $links = @unserialize($service['links']);
+                if ($links && is_array($links)) {
+                    foreach ($links as $link) {
+                        if (is_array($link) && 
+                            isset($link['linktext']) && 
+                            isset($link['linktitel']) && 
+                            isset($link['linkurl'])) {
+                            echo sprintf(
+                                '<a href="{{link_url::%d}}" title="%s">%s</a>',
+                                (int)$link['linkurl'],
+                                htmlspecialchars($link['linktitel']),
+                                htmlspecialchars($link['linktext'])
+                            );
+                        }
+                    }
+                }
+                ?>
+            </div>
+          <?php endif; ?>
 
+        </div>
+        
+        <!--<?php $this->dumpTemplateVars();  ?>-->
+      <?php endif; ?>
+    <?php endforeach; ?>  
+  </div>
 <?php $this->endblock(); ?>
-
-
-
-
