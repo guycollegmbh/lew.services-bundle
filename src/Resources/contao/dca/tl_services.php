@@ -133,7 +133,7 @@ $GLOBALS['TL_DCA']['tl_services'] = [
             'label' => &$GLOBALS['TL_LANG']['tl_services']['detailseite'],
             'search' => true,
             'inputType'     => 'pageTree',
-            'rootNodes'     => array(4),
+            'rootNodes'     => array(43),
 			'eval'          => array('fieldType'=>'radio', 'tl_class'=>'clr'),
 			'sql'           => "blob NULL"
         ],
