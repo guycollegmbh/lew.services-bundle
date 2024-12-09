@@ -71,7 +71,7 @@ use Contao\System;
                             isset($link['linktitel']) && 
                             isset($link['linkurl'])) {
                             echo sprintf(
-                                '<a href="{{link_url::%d}}" title="%s">%s</a>',
+                                '<a href="{{link_url::%s}}" title="%s">%s</a>',
                                 (int)$link['linkurl'],
                                 htmlspecialchars($link['linktitel']),
                                 htmlspecialchars($link['linktext'])
