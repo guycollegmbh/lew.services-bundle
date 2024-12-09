@@ -155,7 +155,7 @@ $GLOBALS['TL_DCA']['tl_services'] = [
                         'exclude'   => true,
                         'inputType' => 'text',
                         'eval'      => [
-                            'style' => 'width:450px',
+                            'style' => 'width:400px',
                         ],
                     ],
                     'linktitel'      => [
@@ -163,14 +163,20 @@ $GLOBALS['TL_DCA']['tl_services'] = [
                         'exclude'   => true,
                         'inputType' => 'text',
                         'eval'      => [
-                            'style'  => 'width:450px',
+                            'style'  => 'width:400px',
                         ],
                     ],
                     'linkurl' => [
                         'label'     => &$GLOBALS['TL_LANG']['tl_services']['linkurl'],
                         'exclude'   => true,
-                        'eval' => array('dcaPicker' => true, 'style'  => 'width:400px',),
+                        'eval' => array('dcaPicker' => true, 'style'  => 'width:400px'),
                         'inputType' => 'text',
+                    ],
+                    'linkblank' => [
+                        'label'     => &$GLOBALS['TL_LANG']['tl_services']['linkblank'],
+                        'label' => array('In neuem Fenster öffnen', 'Öffnet den Link in einem neuen Fenster.'),
+                        'eval' => array('style'  => 'width:100px'),
+                        'inputType' => 'checkbox',
                     ],
                 ],
                 'tl_class' => 'clr',
