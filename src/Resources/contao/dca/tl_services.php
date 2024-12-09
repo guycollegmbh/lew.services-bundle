@@ -169,8 +169,8 @@ $GLOBALS['TL_DCA']['tl_services'] = [
                     'linkurl' => [
                         'label'     => &$GLOBALS['TL_LANG']['tl_services']['linkurl'],
                         'exclude'   => true,
-                        'inputType'     => 'pageTree',
-                        'eval'          => array('fieldType'=>'radio', 'tl_class'=>'clr'),
+                        'eval' => array('dcaPicker' => true, 'tl_class'=>'clr'),
+                        'inputType' => 'text',
                     ],
                 ],
                 'tl_class' => 'clr',
