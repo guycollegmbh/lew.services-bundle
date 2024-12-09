@@ -169,7 +169,7 @@ $GLOBALS['TL_DCA']['tl_services'] = [
                     'linkurl' => [
                         'label'     => &$GLOBALS['TL_LANG']['tl_services']['linkurl'],
                         'exclude'   => true,
-                        'eval' => array('dcaPicker' => true, 'tl_class'=>'clr w75'),
+                        'eval' => array('dcaPicker' => true, 'style'  => 'width:400px',),
                         'inputType' => 'text',
                     ],
                 ],
