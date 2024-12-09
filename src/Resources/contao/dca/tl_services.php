@@ -174,7 +174,7 @@ $GLOBALS['TL_DCA']['tl_services'] = [
                     ],
                     'linkblank' => [
                         'label'     => &$GLOBALS['TL_LANG']['tl_services']['linkblank'],
-                        'label' => array('In neuem Fenster öffnen', 'Öffnet den Link in einem neuen Fenster.'),
+                        'label' => array('In neuem Fenster öffnen', ''),
                         'eval' => array('style'  => 'width:100px'),
                         'inputType' => 'checkbox',
                     ],
