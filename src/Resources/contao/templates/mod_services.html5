@@ -61,25 +61,28 @@ use Contao\System;
           <a href="{{link_url::<?php echo $service['detailseite']; ?>}}">Detailseite</a>
             
           <?php
-          $links = @unserialize($service['links']);
-          if ($links && is_array($links)) {
-              foreach ($links as $link) {
-                  if (is_array($link) && 
-                      isset($link['linktext']) && 
-                      isset($link['linktitel']) && 
-                      isset($link['linkurl'])) {
-                      $targetBlank = (isset($link['linkblank']) && $link['linkblank'] == 1) ? ' target="_blank"' : '';       
-                      echo sprintf(
-                          '<a href="%s" title="%s"%s>%s</a>',
-                          htmlspecialchars($link['linkurl']),
-                          htmlspecialchars($link['linktitel']),
-                          $targetBlank,
-                          htmlspecialchars($link['linktext'])
-                      );
-                  }
-              }
-          }
-          ?>
+        $links = @unserialize($service['links']);
+        if ($links && is_array($links)) {
+            foreach ($links as $link) {
+                if (is_array($link) && 
+                    isset($link['linktext']) && 
+                    isset($link['linktitel']) && 
+                    isset($link['linkurl'])) {                  
+                    $isExternal = (isset($link['linkblank']) && $link['linkblank'] == 1);
+                    $targetBlank = $isExternal ? ' target="_blank"' : '';
+                    $externClass = $isExternal ? ' class="extern"' : ''; 
+                    echo sprintf(
+                        '<a href="%s" title="%s"%s%s>%s</a>',
+                        htmlspecialchars($link['linkurl']),
+                        htmlspecialchars($link['linktitel']),
+                        $targetBlank,
+                        $externClass,
+                        htmlspecialchars($link['linktext'])
+                    );
+                }
+            }
+        }
+        ?>
         </div>
         
         <!--<?php $this->dumpTemplateVars();  ?>-->
