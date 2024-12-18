@@ -48,15 +48,17 @@ use Contao\System;
               echo '<img class="seitenbild" src="'.$imagePath.'" />';
           }?>
 
+         <p>Zuweisende Stelle:
           <?php if (!empty($service['zuweisendestelle'])): 
               $ids = @unserialize($service['zuweisendestelle']);
               if (is_array($ids) && !empty($ids)):
                   $results = $connection->executeQuery('SELECT zuweisendestelle FROM tl_zuweisendestellen WHERE id IN (?)',[$ids],[\Doctrine\DBAL\Connection::PARAM_INT_ARRAY])->fetchFirstColumn();      
                   foreach ($results as $stelle): ?>
-                      <p>Zuweisende Stelle: <?= htmlspecialchars($stelle) ?></p>
+                      Zuweisende Stelle: <?= htmlspecialchars($stelle) ?>
                   <?php endforeach;
               endif;
           endif; ?>
+          </p>
 
           <?php if (!empty($service['zielgruppe'])) {
             $resultZielgruppe = $connection->executeQuery('SELECT * FROM tl_zielgruppen WHERE id=?',[$service['zielgruppe']],[\PDO::PARAM_INT])->fetchAssociative();
