@@ -53,19 +53,6 @@ use Contao\System;
             echo '<p>Zuweisende Stelle: ' . htmlspecialchars($resultZuweisendestelle['zuweisendestelle']) . '</p>';
           }?>
 
-
-
-          <?php if (!empty($service['zuweisendestelle'])) {
-            $resultZuweisendestellen = $connection->executeQuery('SELECT * FROM tl_zuweisendestellen',[$service['zuweisendestelle']],[\PDO::PARAM_INT])->fetchAssociative();
-            foreach ($resultZuweisendestelle as $zuweisendestelle): ?>
-                <p><?= $zuweisendestelle['zuweisendestelle'] ?></p>
-            <?php endforeach; 
-          } ?>
-
-
-
-
-
           <?php if (!empty($service['zielgruppe'])) {
             $resultZielgruppe = $connection->executeQuery('SELECT * FROM tl_zielgruppen WHERE id=?',[$service['zielgruppe']],[\PDO::PARAM_INT])->fetchAssociative();
             echo '<p>Zielgruppe: ' . htmlspecialchars($resultZielgruppe['zielgruppe']) . '</p>';
