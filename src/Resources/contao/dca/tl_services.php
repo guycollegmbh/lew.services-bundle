@@ -133,7 +133,7 @@ $GLOBALS['TL_DCA']['tl_services'] = [
             'label' => &$GLOBALS['TL_LANG']['tl_services']['detailseite'],
             'search' => true,
             'inputType'     => 'pageTree',
-            'rootNodes'     => array(43),
+            'rootNodes'     => array(9),
 			'eval'          => array('fieldType'=>'radio', 'tl_class'=>'clr'),
 			'sql'           => "blob NULL"
         ],
@@ -155,7 +155,7 @@ $GLOBALS['TL_DCA']['tl_services'] = [
                         'exclude'   => true,
                         'inputType' => 'text',
                         'eval'      => [
-                            'style' => 'width:450px',
+                            'style' => 'width:400px',
                         ],
                     ],
                     'linktitel'      => [
@@ -163,14 +163,20 @@ $GLOBALS['TL_DCA']['tl_services'] = [
                         'exclude'   => true,
                         'inputType' => 'text',
                         'eval'      => [
-                            'style'  => 'width:450px',
+                            'style'  => 'width:400px',
                         ],
                     ],
                     'linkurl' => [
                         'label'     => &$GLOBALS['TL_LANG']['tl_services']['linkurl'],
                         'exclude'   => true,
-                        'inputType'     => 'pageTree',
-                        'eval'          => array('fieldType'=>'radio', 'tl_class'=>'clr'),
+                        'eval' => array('dcaPicker' => true, 'style'  => 'width:400px'),
+                        'inputType' => 'text',
+                    ],
+                    'linkblank' => [
+                        'label'     => &$GLOBALS['TL_LANG']['tl_services']['linkblank'],
+                        'label' => array('In neuem Fenster öffnen', ''),
+                        'eval' => array('style'  => 'width:100px'),
+                        'inputType' => 'checkbox',
                     ],
                 ],
                 'tl_class' => 'clr',
