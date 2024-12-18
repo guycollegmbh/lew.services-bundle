@@ -48,25 +48,15 @@ use Contao\System;
               echo '<img class="seitenbild" src="'.$imagePath.'" />';
           }?>
 
-          <?php if (!empty($service['zuweisendestelle'])) {
-            $resultZuweisendestelle = $connection->executeQuery('SELECT * FROM tl_zuweisendestellen WHERE id=?',[$service['zuweisendestelle']],[\PDO::PARAM_INT])->fetchAssociative();
-            echo '<p>Zuweisende Stelle: ' . htmlspecialchars($resultZuweisendestelle['zuweisendestelle']) . '</p>';
-          }?>
-
-<?php if (!empty($service['zuweisendestelle'])): 
-    $ids = @unserialize($service['zuweisendestelle']);
-    if (is_array($ids) && !empty($ids)):
-        $results = $connection->executeQuery(
-            'SELECT zuweisendestelle FROM tl_zuweisendestellen WHERE id IN (?)',
-            [$ids],
-            [\Doctrine\DBAL\Connection::PARAM_INT_ARRAY]
-        )->fetchFirstColumn();
-        
-        foreach ($results as $stelle): ?>
-            <p>Zuweisende Stelle: <?= htmlspecialchars($stelle) ?></p>
-        <?php endforeach;
-    endif;
-endif; ?>
+          <?php if (!empty($service['zuweisendestelle'])): 
+              $ids = @unserialize($service['zuweisendestelle']);
+              if (is_array($ids) && !empty($ids)):
+                  $results = $connection->executeQuery('SELECT zuweisendestelle FROM tl_zuweisendestellen WHERE id IN (?)',[$ids],[\Doctrine\DBAL\Connection::PARAM_INT_ARRAY])->fetchFirstColumn();      
+                  foreach ($results as $stelle): ?>
+                      <p>Zuweisende Stelle: <?= htmlspecialchars($stelle) ?></p>
+                  <?php endforeach;
+              endif;
+          endif; ?>
 
           <?php if (!empty($service['zielgruppe'])) {
             $resultZielgruppe = $connection->executeQuery('SELECT * FROM tl_zielgruppen WHERE id=?',[$service['zielgruppe']],[\PDO::PARAM_INT])->fetchAssociative();
