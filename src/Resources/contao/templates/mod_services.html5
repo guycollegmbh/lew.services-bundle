@@ -48,24 +48,23 @@ use Contao\System;
               echo '<img class="seitenbild" src="'.$imagePath.'" />';
           }?>
 
-          <?php
-          if (!empty($service['zuweisendestelle'])) {
-              // Abfrage ausführen
-              $resultZuweisendestelle = $connection->executeQuery(
-                  'SELECT * FROM tl_zuweisendestellen WHERE id=?',
-                  [$service['zuweisendestelle']],
-                  [\PDO::PARAM_INT]
-              )->fetchAssociative();
+          <?php if (!empty($service['zuweisendestelle'])) {
+            $resultZuweisendestelle = $connection->executeQuery('SELECT * FROM tl_zuweisendestellen WHERE id=?',[$service['zuweisendestelle']],[\PDO::PARAM_INT])->fetchAssociative();
+            echo '<p>Zuweisende Stelle: ' . htmlspecialchars($resultZuweisendestelle['zuweisendestelle']) . '</p>';
+          }?>
 
-              // JSON-Daten entschlüsseln
-              $zuweisendestellenData = json_decode($resultZuweisendestelle['zuweisendestelle'], true);
 
-              // Durchlaufen und anzeigen
-              foreach ($zuweisendestellenData as $zuweisendestelle) {
-                  echo '<p>Zuweisende Stelle: ' . htmlspecialchars($zuweisendestelle) . '</p>';
-              }
-          }
-          ?>
+
+          <?php if (!empty($service['zuweisendestelle'])) {
+            $resultZuweisendestellen = $connection->executeQuery('SELECT * FROM tl_zuweisendestellen',[$service['zuweisendestelle']],[\PDO::PARAM_INT])->fetchAssociative();
+            foreach ($resultZuweisendestelle as $zuweisendestelle): ?>
+                <p><?= $zuweisendestelle['zuweisendestelle'] ?></p>
+            <?php endforeach; 
+          } ?>
+
+
+
+
 
           <?php if (!empty($service['zielgruppe'])) {
             $resultZielgruppe = $connection->executeQuery('SELECT * FROM tl_zielgruppen WHERE id=?',[$service['zielgruppe']],[\PDO::PARAM_INT])->fetchAssociative();
