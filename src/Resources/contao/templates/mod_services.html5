@@ -53,6 +53,22 @@ use Contao\System;
             echo '<p>Zuweisende Stelle: ' . htmlspecialchars($resultZuweisendestelle['zuweisendestelle']) . '</p>';
           }?>
 
+<?php
+if (!empty($service['zuweisendestelle'])) {
+    $result = $connection
+        ->createQueryBuilder()
+        ->select('*')
+        ->from('tl_zuweisendestellen')
+        ->where('id = :id')
+        ->setParameter('id', $service['zuweisendestelle'])
+        ->executeQuery()
+        ->fetchAssociative();
+
+    if ($result && $result['zuweisendestelle'] !== null) {
+        echo '<p>Zuweisende Stelle: ' . \Contao\StringUtil::specialchars($result['zuweisendestelle']) . '</p>';
+    }
+}
+
           <?php if (!empty($service['zielgruppe'])) {
             $resultZielgruppe = $connection->executeQuery('SELECT * FROM tl_zielgruppen WHERE id=?',[$service['zielgruppe']],[\PDO::PARAM_INT])->fetchAssociative();
             echo '<p>Zielgruppe: ' . htmlspecialchars($resultZielgruppe['zielgruppe']) . '</p>';
