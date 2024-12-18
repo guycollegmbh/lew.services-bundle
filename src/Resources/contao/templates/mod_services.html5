@@ -53,15 +53,14 @@ use Contao\System;
             echo '<p>Zuweisende Stelle: ' . htmlspecialchars($resultZuweisendestelle['zuweisendestelle']) . '</p>';
           }?>
 
-        <?php if (!empty($service['zuweisendestelle'])): ?>
-            <?php
+        <?php if (!empty($service['zuweisendestelle'])): 
             $ids = unserialize($service['zuweisendestelle']);
-            $result = $connection->executeQuery('SELECT GROUP_CONCAT(zuweisendestelle) as stellen FROM tl_zuweisendestellen WHERE id IN (?)',[$ids],[\Doctrine\DBAL\Connection::PARAM_INT_ARRAY])->fetchOne();
-            ?>
-            <?php if ($result): ?>
+            $result = $connection->executeQuery('SELECT * FROM tl_zuweisendestellen WHERE id=?',[$service['zuweisendestelle']],[\PDO::PARAM_INT])->fetchAssociative();
+          
+            if ($result): ?>
                 <p>Zuweisende Stelle: <?= htmlspecialchars($result) ?></p>
-            <?php endif; ?>
-        <?php endif; ?>
+            <?php endif; 
+        endif; ?>
 
           <?php if (!empty($service['zielgruppe'])) {
             $resultZielgruppe = $connection->executeQuery('SELECT * FROM tl_zielgruppen WHERE id=?',[$service['zielgruppe']],[\PDO::PARAM_INT])->fetchAssociative();
