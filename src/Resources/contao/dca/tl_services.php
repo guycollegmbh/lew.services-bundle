@@ -109,9 +109,9 @@ $GLOBALS['TL_DCA']['tl_services'] = [
         'zuweisendestelle' => [
             'label' => &$GLOBALS['TL_LANG']['tl_services']['zuweisendestelle'],
             'search' => true,
-            'inputType' => 'select',
+            'inputType' => 'checkbox',
+            'eval' => ['mandatory'=>false,'fieldType'=>'checkbox','includeBlankOption'=>true,'tl_class'=>'w50 clr','multiple' => true],
             'options_callback'=> array('tl_services_functions','getZuweisendestellen'),
-            'eval' => ['tl_class' => 'w50 clr', 'maxlength' => 255,'includeBlankOption' => true,],
             'sql' => ['type' => 'string', 'length' => 255, 'default' => '']
         ],
         'standort' => [
