@@ -43,6 +43,7 @@ $GLOBALS['TL_DCA']['tl_services'] = [
             'panelLayout' => 'search,limit'
         ],
         'label' => [
+            // Änderung gemäss E-Mail Rebecca 06012025
             'fields' => ['marketingtitel'],
             'format' => '%s',
         ],
