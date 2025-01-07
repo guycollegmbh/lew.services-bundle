@@ -8,10 +8,10 @@ $GLOBALS['TL_LANG']['tl_services']['links_legend'] = 'Links';
 $GLOBALS['TL_LANG']['tl_services']['published_legend'] = 'Veröffentlichen';
 
 // Felder
-$GLOBALS['TL_LANG']['tl_services']['titel'][0] = 'Marketing-Titel';// Änderung gemäss E-Mail Rebecca 06012025
+$GLOBALS['TL_LANG']['tl_services']['titel'][0] = 'Titel';
 $GLOBALS['TL_LANG']['tl_services']['titel'][1] = '';
 
-$GLOBALS['TL_LANG']['tl_services']['marketingtitel'][0] = 'Titel';// Änderung gemäss E-Mail Rebecca 06012025
+$GLOBALS['TL_LANG']['tl_services']['marketingtitel'][0] = 'Marketing-Titel';
 $GLOBALS['TL_LANG']['tl_services']['marketingtitel'][1] = '';
 
 $GLOBALS['TL_LANG']['tl_services']['seitenbild'][0] = 'Seitenbild';

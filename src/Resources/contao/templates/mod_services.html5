@@ -49,15 +49,7 @@ use Contao\System;
           }?>
 
          <p>Zuweisende Stelle:
-          <?php if (!empty($service['zuweisendestelle'])): 
-              $ids = @unserialize($service['zuweisendestelle']);
-              if (is_array($ids) && !empty($ids)):
-                  $results = $connection->executeQuery('SELECT zuweisendestelle FROM tl_zuweisendestellen WHERE id IN (?)',[$ids],[\Doctrine\DBAL\Connection::PARAM_INT_ARRAY])->fetchFirstColumn();      
-                  foreach ($results as $stelle): ?>
-                      <?= htmlspecialchars($stelle) ?>
-                  <?php endforeach;
-              endif;
-          endif; ?>
+         
           </p>
 
           <?php if (!empty($service['zielgruppe'])) {

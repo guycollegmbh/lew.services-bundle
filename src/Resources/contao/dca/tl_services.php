@@ -38,13 +38,12 @@ $GLOBALS['TL_DCA']['tl_services'] = [
 	'list' => [
         'sorting' => [
             'mode' => DataContainer::MODE_SORTED,
-            'fields' => ['marketingtitel'],
+            'fields' => ['titel'],
             'flag' => DataContainer::SORT_INITIAL_LETTER_ASC,
             'panelLayout' => 'search,limit'
         ],
         'label' => [
-            // Änderung gemäss E-Mail Rebecca 06012025
-            'fields' => ['marketingtitel'],
+            'fields' => ['titel'],
             'format' => '%s',
         ],
         'operations' => [
