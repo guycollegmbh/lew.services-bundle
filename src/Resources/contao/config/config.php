@@ -21,6 +21,13 @@ $GLOBALS['BE_MOD']['lernwerk']['zuweisendestellen'] = array(
 	'icon' => 'bundles/tl_services/img/icon.png',
 );
 
+$GLOBALS['BE_MOD']['lernwerk']['angebotstypen'] = array(
+	'tables' => array(
+		'tl_angebotstypen'
+	),
+	'icon' => 'bundles/tl_services/img/icon.png',
+);
+
 
 
 $GLOBALS['FE_MOD']['Lernwerk']['Lernwerk Angebote'] = 'guycollegmbh\ServicesBundle\Module\ServicesModule';
