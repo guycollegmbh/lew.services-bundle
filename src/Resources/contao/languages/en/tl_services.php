@@ -29,6 +29,9 @@ $GLOBALS['TL_LANG']['tl_services']['standort'][1] = '';
 $GLOBALS['TL_LANG']['tl_services']['zielgruppe'][0] = 'Zielgruppe';
 $GLOBALS['TL_LANG']['tl_services']['zielgruppe'][1] = '';
 
+$GLOBALS['TL_LANG']['tl_services']['angebotstyp'][0] = 'Angebotstyp';
+$GLOBALS['TL_LANG']['tl_services']['angebotstyp'][1] = '';
+
 $GLOBALS['TL_LANG']['tl_services']['detailseite'][0] = 'Detailseite Angebot';
 $GLOBALS['TL_LANG']['tl_services']['detailseite'][1] = '';
 

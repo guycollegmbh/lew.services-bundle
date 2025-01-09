@@ -107,6 +107,14 @@ $GLOBALS['TL_DCA']['tl_services'] = [
                 'fixed' => true
             ],
         ],
+        'angebotstyp' => [
+            'label' => &$GLOBALS['TL_LANG']['tl_services']['angebotstyp'],
+            'search' => true,
+            'inputType' => 'checkbox',
+            'eval' => ['mandatory'=>false,'fieldType'=>'checkbox','includeBlankOption'=>true,'tl_class'=>'w50 clr m12','multiple' => true],
+            'options_callback'=> array('tl_services_functions','getAngebotstypen'),
+            'sql' => "blob NULL"
+        ],
         'zuweisendestelle' => [
             'label' => &$GLOBALS['TL_LANG']['tl_services']['zuweisendestelle'],
             'search' => true,
@@ -233,6 +241,22 @@ class tl_services_functions extends Backend
 		while ($objZuweisendestellen->next())
 		{
 			$return[$objZuweisendestellen->id] = $objZuweisendestellen->zuweisendestelle;
+		}
+		return $return;
+	}
+
+    public function getAngebotstypen($dc)
+	{
+		$return = array();
+		$objAngebotstypen = Database::getInstance()->execute('SELECT DISTINCT * FROM tl_angebotstypen');
+
+		if ($objAngebotstypen->numRows < 1)
+		{
+			return array();
+		}
+		while ($objAngebotstypen->next())
+		{
+			$return[$objAngebotstypen->id] = $objAngebotstypen->angebotstyp;
 		}
 		return $return;
 	}
