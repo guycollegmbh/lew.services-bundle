@@ -86,7 +86,7 @@ $GLOBALS['TL_DCA']['tl_angebotstypen'] = [
 
 
 //Automatisches Erzuegen Alias "alias" aus Feld "zielgruppe"
-class tl_angebotstyp extends Backend
+class tl_angebotstypen extends Backend
 {
 
 	/**
