@@ -14,86 +14,98 @@ use Contao\System;
       $connection = System::getContainer()->get('database_connection');
     ?>
 
+    <div class="accordion-wrapper<?php if ($this->class): ?> <?= $this->class ?><?php endif; ?>">
     <?php foreach ($this->services as $service): ?>
       <?php if ($service['published'] == 1): ?>
-        <div class="list-item-wrapper">
+        <div class="accordion-item">
 
-          <?php if (!empty($service['titel'])): ?>
-              <p class="titel">
-                  <strong>Titel:</strong> <?= htmlspecialchars($service['titel']) ?>
-              </p>
-          <?php endif; ?>
+            <div class="accordion-header">
+                <?php if (!empty($service['titel'])): ?>
+                    <p class="titel">
+                        <strong>Titel:</strong> <?= htmlspecialchars($service['titel']) ?>
+                    </p>
+                <?php endif; ?>
+			</div>
 
-          <?php if (!empty($service['marketingtitel'])): ?>
-              <p class="marketingtitel">
-                  <strong>Marketingtitel:</strong> <?= htmlspecialchars($service['marketingtitel']) ?>
-              </p>
-          <?php endif; ?>
+            <div class="accordion-body">
 
-          <?php if (!empty($service['beschreibung'])): ?>
-              <div class="beschreibung">
-                  <strong>Beschreibung:</strong> <?= $service['beschreibung'] ?>
-              </div>
-          <?php endif; ?>
+            <?php if (!empty($service['marketingtitel'])): ?>
+                <p class="marketingtitel">
+                    <strong>Marketingtitel:</strong> <?= htmlspecialchars($service['marketingtitel']) ?>
+                </p>
+            <?php endif; ?>
 
-          <?php if (!empty($service['standort'])): ?>
-              <p class="standort">
-                  <strong>Standort:</strong> <?= htmlspecialchars($service['standort']) ?>
-              </p>
-          <?php endif; ?>
+            <?php if (!empty($service['beschreibung'])): ?>
+                <div class="beschreibung">
+                    <strong>Beschreibung:</strong> <?= $service['beschreibung'] ?>
+                </div>
+            <?php endif; ?>
 
-          <?php $objFile = FilesModel::findByUuid($service['seitenbild']);
-          if ($objFile !== null) {
-              $imagePath = $objFile->path;
-              echo '<img class="seitenbild" src="'.$imagePath.'" />';
-          }?>
+            <?php if (!empty($service['standort'])): ?>
+                <p class="standort">
+                    <strong>Standort:</strong> <?= htmlspecialchars($service['standort']) ?>
+                </p>
+            <?php endif; ?>
 
-         <p>Zuweisende Stelle:
-          <?php if (!empty($service['zuweisendestelle'])): 
-              $ids = @unserialize($service['zuweisendestelle']);
-              if (is_array($ids) && !empty($ids)):
-                  $results = $connection->executeQuery('SELECT zuweisendestelle FROM tl_zuweisendestellen WHERE id IN (?)',[$ids],[\Doctrine\DBAL\Connection::PARAM_INT_ARRAY])->fetchFirstColumn();      
-                  foreach ($results as $stelle): ?>
-                      <?= htmlspecialchars($stelle) ?>
-                  <?php endforeach;
-              endif;
-          endif; ?>
-          </p>
+            <?php $objFile = FilesModel::findByUuid($service['seitenbild']);
+            if ($objFile !== null) {
+                $imagePath = $objFile->path;
+                echo '<img class="seitenbild" src="'.$imagePath.'" />';
+            }?>
 
-          <?php if (!empty($service['zielgruppe'])) {
-            $resultZielgruppe = $connection->executeQuery('SELECT * FROM tl_zielgruppen WHERE id=?',[$service['zielgruppe']],[\PDO::PARAM_INT])->fetchAssociative();
-            echo '<p>Zielgruppe: ' . htmlspecialchars($resultZielgruppe['zielgruppe']) . '</p>';
-          }?>
+            <p>Zuweisende Stelle:
+            <?php if (!empty($service['zuweisendestelle'])): 
+                $ids = @unserialize($service['zuweisendestelle']);
+                if (is_array($ids) && !empty($ids)):
+                    $results = $connection->executeQuery('SELECT zuweisendestelle FROM tl_zuweisendestellen WHERE id IN (?)',[$ids],[\Doctrine\DBAL\Connection::PARAM_INT_ARRAY])->fetchFirstColumn();      
+                    foreach ($results as $stelle): ?>
+                        <?= htmlspecialchars($stelle) ?>
+                    <?php endforeach;
+                endif;
+            endif; ?>
+            </p>
 
-          <a href="{{link_url::<?php echo $service['detailseite']; ?>}}">Detailseite</a>
+            <?php if (!empty($service['zielgruppe'])) {
+                $resultZielgruppe = $connection->executeQuery('SELECT * FROM tl_zielgruppen WHERE id=?',[$service['zielgruppe']],[\PDO::PARAM_INT])->fetchAssociative();
+                echo '<p>Zielgruppe: ' . htmlspecialchars($resultZielgruppe['zielgruppe']) . '</p>';
+            }?>
+
+            <a href="{{link_url::<?php echo $service['detailseite']; ?>}}">Detailseite</a>
+                
+            <?php
+            $links = @unserialize($service['links']);
+            if ($links && is_array($links)) {
+                foreach ($links as $link) {
+                    if (is_array($link) && 
+                        isset($link['linktext']) && 
+                        isset($link['linktitel']) && 
+                        isset($link['linkurl'])) {                  
+                        $isExternal = (isset($link['linkblank']) && $link['linkblank'] == 1);
+                        $targetBlank = $isExternal ? ' target="_blank"' : '';
+                        $externClass = $isExternal ? ' class="extern"' : ''; 
+                        echo sprintf(
+                            '<a href="%s" title="%s"%s%s>%s</a>',
+                            htmlspecialchars($link['linkurl']),
+                            htmlspecialchars($link['linktitel']),
+                            $targetBlank,
+                            $externClass,
+                            htmlspecialchars($link['linktext'])
+                        );
+                    }
+                }
+            }
+            ?>
+            </div>
             
-          <?php
-          $links = @unserialize($service['links']);
-          if ($links && is_array($links)) {
-              foreach ($links as $link) {
-                  if (is_array($link) && 
-                      isset($link['linktext']) && 
-                      isset($link['linktitel']) && 
-                      isset($link['linkurl'])) {                  
-                      $isExternal = (isset($link['linkblank']) && $link['linkblank'] == 1);
-                      $targetBlank = $isExternal ? ' target="_blank"' : '';
-                      $externClass = $isExternal ? ' class="extern"' : ''; 
-                      echo sprintf(
-                          '<a href="%s" title="%s"%s%s>%s</a>',
-                          htmlspecialchars($link['linkurl']),
-                          htmlspecialchars($link['linktitel']),
-                          $targetBlank,
-                          $externClass,
-                          htmlspecialchars($link['linktext'])
-                      );
-                  }
-              }
-          }
-          ?>
         </div>
         
-        <!--<?php $this->dumpTemplateVars();  ?>-->
       <?php endif; ?>
     <?php endforeach; ?>  
+    </div>
+
+
+
+
+
   </div>
 <?php $this->endblock(); ?>
