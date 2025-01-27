@@ -150,7 +150,7 @@ $GLOBALS['TL_DCA']['tl_services'] = [
             'label' => &$GLOBALS['TL_LANG']['tl_services']['target'],
             'inputType' => 'checkbox',
             'toggle' => true,
-            'eval' => array('tl_class' => 'clr'),
+            'eval' => array('tl_class' => 'clr m12'),
             'sql' => [
             'type' => 'boolean',
             'default' => false,
