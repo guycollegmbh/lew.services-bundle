@@ -35,6 +35,9 @@ $GLOBALS['TL_LANG']['tl_services']['angebotstyp'][1] = '';
 $GLOBALS['TL_LANG']['tl_services']['detailseite'][0] = 'Detailseite Angebot';
 $GLOBALS['TL_LANG']['tl_services']['detailseite'][1] = '';
 
+$GLOBALS['TL_LANG']['tl_services']['target'][0] = 'Link in einem neuen Fenster öffnen';
+$GLOBALS['TL_LANG']['tl_services']['target'][1] = '';
+
 $GLOBALS['TL_LANG']['tl_services']['linkueberschrift'][0] = 'Links Überschrift';
 $GLOBALS['TL_LANG']['tl_services']['linkueberschrift'][1] = '';
 

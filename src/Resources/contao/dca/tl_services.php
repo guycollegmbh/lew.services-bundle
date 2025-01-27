@@ -146,6 +146,16 @@ $GLOBALS['TL_DCA']['tl_services'] = [
 			'eval'          => array('fieldType'=>'radio', 'tl_class'=>'clr'),
 			'sql'           => "blob NULL"
         ],
+        'target' => [
+            'label' => &$GLOBALS['TL_LANG']['tl_services']['target'],
+            'inputType' => 'checkbox',
+            'toggle' => true,
+            'eval' => array('tl_class' => 'clr'),
+            'sql' => [
+            'type' => 'boolean',
+            'default' => false,
+            ],
+        ],
         'linkueberschrift' => [
             'label' => &$GLOBALS['TL_LANG']['tl_services']['linkueberschrift'],
             'search' => true,
@@ -204,7 +214,7 @@ $GLOBALS['TL_DCA']['tl_services'] = [
         ],
     ],
 	'palettes' => [
-        'default' => '{beschreibung_legend},titel,marketingtitel,beschreibung,seitenbild;{zusaetlicheinformationen_legend},angebotstyp,zuweisendestelle,standort,zielgruppe;{detailseite_legend},detailseite;{links_legend},linkueberschrift,links;{published_legend},published'
+        'default' => '{beschreibung_legend},titel,marketingtitel,beschreibung,seitenbild;{zusaetlicheinformationen_legend},angebotstyp,zuweisendestelle,standort,zielgruppe;{detailseite_legend},detailseite,target;{links_legend},linkueberschrift,links;{published_legend},published'
     ],
 ];
 
